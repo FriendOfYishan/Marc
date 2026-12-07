@@ -1,0 +1,168 @@
+\section{Method}
+\subsection{Residual decomposition of the second moment}
+Let $G_t$ be the gradient of a matrix block at step $t$. AdamW stores moving averages of $G_t$ and $G_t^2$. Start both at zero and take all powers, products and quotients entrywise unless stated otherwise. The following identity singles out the part of the second average that the first one already supplies.
+\begin{theorem}[Common decay]\label{thm:decomp}
+Let $M_t=\beta M_{t-1}+(1-\beta)G_t$ and $V_t=\beta V_{t-1}+(1-\beta)G_t^2$, with $0<\beta<1$. Then $V_t=M_t^2+N_t$, where $N_0=0$ and
+\[
+N_t=\beta N_{t-1}+\beta(1-\beta)(G_t-M_{t-1})^2.
+\]
+\end{theorem}
+\begin{proof}
+The difference between a weighted mean of two squares and the square of their weighted mean is
+\[
+\beta x^2+(1-\beta)y^2-[\beta x+(1-\beta)y]^2
+=\beta(1-\beta)(y-x)^2.
+\]
+Set $x=M_{t-1}$ and $y=G_t$ and add $\beta(V_{t-1}-M_{t-1}^2)$ to both sides. Induction gives the claim.
+\end{proof}
+The residual uses the momentum available \emph{before} the gradient arrives. Squaring it measures how far that prediction missed. The recursion is an exponentially weighted variance update \citep{west}. It also tells us exactly where compression introduces error: replacing $N_t$ by $\widetilde N_t$ changes the reconstructed second moment by $\widetilde N_t-N_t$.
+
+For example, take $G_t=G$ at every step. Then $M_t=(1-\beta^t)G$, $V_t=(1-\beta^t)G^2$, and $N_t=\beta^t V_t$. The ordinary row--column product reconstruction is homogeneous, so compressing only $N_t$ gives $\beta^t$ times the error of compressing $V_t$ directly. Persistence matters here. Appendix~\ref{app:resid} gives an alternating gradient for which directly compressing $V_t$ is more accurate.
+\subsection{The sharp coefficient for unequal decays}
+For unequal moment decays we first ask how much squared momentum can be subtracted while leaving a nonnegative remainder. For distinct decays $a=\beta_1$ and $b=\beta_2$, the largest $c_t$ such that $V_t\ge c_tM_t^2$ on every path and its all-time lower bound are
+\[
+c_t=\frac{1-b}{(1-a)^2\sum_{k=0}^{t-1}(a^2/b)^k},\quad
+c_*=\frac{(1-b)(b-a^2)_+}{b(1-a)^2}.
+\]
+Here $0\le a<1$ and $0<b<1$. To see sharpness, consider a single entry with gradient $g_{t-k}$ at lag $k$. Its weights in $M_t$ and $V_t$ are $p_k=(1-a)a^k$ and $q_k=(1-b)b^k$. Then
+\[
+ \left(\sum_k p_k g_{t-k}\right)^2
+ \le \left(\sum_k p_k^2/q_k\right)\sum_k q_k g_{t-k}^2.
+\]
+Equality holds for $g_{t-k}$ proportional to $p_k/q_k$. Taking the reciprocal of the first factor gives $c_t$; taking the infimum over horizons gives $c_*$. When $b\le a^2$, long histories can therefore exhaust every positive uniform coefficient. When $b>a^2$, the exact remainder $Q_t=V_t-c_*M_t^2$ obeys
+\begin{equation}\label{eq:q}
+Q_t=bQ_{t-1}+\frac{1-b}{b}
+\left[aG_t-\frac{b-a^2}{1-a}M_{t-1}\right]^2 .
+\end{equation}
+At $a=0.9,b=0.999$, $c_*\approx0.01892$. Even on a steady gradient, most of the limiting scale would therefore sit in the term we compress.
+
+\subsection{Reconstructing the historical direction}
+Write $\row_i X,\col_j X,\av X$ for means over row $i$, column $j$ and the whole matrix. For $t\ge2$, write $B=M_{t-1}/(1-\beta^{t-1})$ for the bias-corrected momentum and $R=r_{t-1}/(1-\rho^{t-1})$, $C=c_{t-1}/(1-\rho^{t-1})$ for the corrected residual margins. The raw margins $r,c$ start at zero. Their updates are given in Algorithm~\ref{alg:marc}. Conceptually these are the margins of the unmaterialized $N=S_{t-1}/(1-\rho^{t-1})$, where
+\begin{equation}
+S_t=\rho S_{t-1}+(1-\rho)\beta(G_t-M_{t-1})^2,\quad S_0=0 .
+\label{eq:latent}
+\end{equation}
+Equation~\eqref{eq:q} uses a rescaled historical center for unequal decays. Equation~\eqref{eq:latent} centers on the raw momentum itself. With separate clocks and bias correction, $B^2+N$ is a scale proxy. This distinction matters even during initialization (Appendix~\ref{app:resid}).
+
+\textbf{Historical direction.}
+Let $\kappa=10^{-30}$ and $e>0$. Reconstruct a residual for this direction alone:
+\begin{equation}
+\widetilde N_{ij}=\frac{R_iC_j}{\max(\bar R,\kappa)},\qquad
+P_{ij}=\frac{B_{ij}}{\sqrt{B_{ij}^2+\widetilde N_{ij}+e}} .
+\label{eq:history}
+\end{equation}
+For $\bar R\ge\kappa$ this uses the product table with the observed margins. Other tables may fit the same margins; individual entries of $P$ therefore retain reconstruction error.
+
+\subsection{Scaling the current innovation}
+The latest batch supplies a second piece of information: $G_t-B$, the change from the predicted gradient. A correction with gain $K_{ij}$ multiplies a squared residual by $K_{ij}^2$. To choose the gain, we ask how much past squared error it would pass on average. Denote this weighted sum by $\ip{K^2}{N}_{\av}=\av(K^2 N)$. Its value can depend on entries of $N$ that compression has discarded.
+For a concrete example, compare the two residual tables
+\[
+ N^{(1)}=\begin{pmatrix}2&0\\0&2\end{pmatrix},\qquad
+ N^{(2)}=\begin{pmatrix}0&2\\2&0\end{pmatrix}.
+\]
+Both have unit row and column means. A gain applied only on the diagonal passes all the energy of the first table and none of the second. A gain applied only to the first row passes half the energy in either case. The following result extends this distinction to every linear weighting of squared residuals.
+
+\begin{definition}[Marginally identifiable budget]
+For a fixed weight $A$, the budget $\ip{A}{N}_{\av}$ is marginally identifiable if every two nonnegative matrices with identical row and column means give the same value.
+\end{definition}
+\begin{theorem}[Exactly identifiable weights]\label{thm:margins}
+A budget is marginally identifiable if and only if $A_{ij}=x_i+y_j$ for some row and column weights. Its value is then
+\begin{equation}
+\ip{A}{N}_{\av}=m^{-1}\sum_i x_iR_i+n^{-1}\sum_j y_j C_j.
+\label{eq:budget}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Move an amount $h$ from cells $(i,\ell),(k,j)$ to $(i,j),(k,\ell)$ in a positive table. Every margin stays fixed. The change in the weighted sum is proportional to $h(A_{ij}+A_{k\ell}-A_{i\ell}-A_{kj})$. Identifiability forces this expression to vanish for every rectangle. Taking $k=\ell=1$ gives $A_{ij}=A_{i1}+A_{1j}-A_{11}$. Conversely, summing $x_iN_{ij}$ by rows and $y_jN_{ij}$ by columns gives \eqref{eq:budget}.
+\end{proof}
+A gain chosen from the stored means stays fixed as entries move within a table with those means. The same argument applies on its positive rows and columns (Appendix~\ref{app:margins}).
+\textbf{Innovation.}
+The exact row, column and global means of $B^2+N$ are $a_i=\row_i B^2+R_i$, $b_j=\col_j B^2+C_j$ and $v_0=m^{-1}\sum_i a_i$. For $0\le\alpha\le1$ use the nonnegative square root of
+\begin{equation}
+K_{ij}^2=\frac{\alpha}{v_0+e}+
+\frac{1-\alpha}{2}\left(\frac{1}{a_i+e}+\frac{1}{b_j+e}\right).
+\label{eq:gain}
+\end{equation}
+Write $H_N=\ip{K^2}{N}_{\av}$ and $H_B=\ip{K^2}{B^2}_{\av}$. Theorem~\ref{thm:margins} makes $H_N$ available from the true margins even when the denominator guard in \eqref{eq:history} is active.
+
+\begin{corollary}[Historical energy budget]\label{cor:energy}
+For every history,
+\begin{align}
+H_N+H_B
+&=\alpha\,u(v_0)+\tfrac{1-\alpha}{2}
+ \big[\av_i u(a_i)+\av_j u(b_j)\big]\nonumber\\
+&\le 1,\qquad u(z)=z/(z+e).
+\end{align}
+In particular $\omega_t^2 H_N\le\omega_t^2(1-H_B)$.
+\end{corollary}
+\begin{proof}
+Set $X=B^2+N$. The global contribution to $\av(K^2X)$ is $\alpha v_0/(v_0+e)$. Within row $i$ the row gain is constant, so the row contribution uses only $\row_i X=a_i$; averaging columns gives the term in $b_j$ in the same way. Each ratio is at most one.
+\end{proof}
+Here $H_N$ is evaluated on past squared prediction errors. It equals the corresponding weighted fresh variance only under an additional calibration relation. For example, fresh batches can become noisier after a distribution shift while the stored $R,C$ remain fixed.
+
+The weight $\omega_t=(1-\beta)/(1-\beta^t)$ is the fresh sample's coefficient in the corrected mean: $M_t/(1-\beta^t)=B+\omega_t(G_t-B)$. Marc keeps this coefficient and normalizes the two summands separately:
+\begin{equation}
+ U_t=P+\clip_{[-\tau,\tau]}\!\left(\omega_t K(G_t-B)\right).
+\label{eq:update}
+\end{equation}
+The prediction error used to \emph{store} energy is $G_t-M_{t-1}$; the innovation used to \emph{move} is $G_t-B$. They can differ appreciably early in training.
+
+\begin{algorithm}[!ht]
+\caption{Marc for one matrix block}\label{alg:marc}
+\begin{algorithmic}[1]
+\REQUIRE $W_0$, steps $\eta_t$, decay $\lambda$, $\beta,\rho\in[0,1)$, $\alpha\in[0,1]$, $\tau,e>0$
+\STATE Set $M_0=0$, $r_0=0$, $c_0=0$.
+\FOR{$t=1,\ldots,T$}
+\STATE Receive $G_t$ and set $E_t=G_t-M_{t-1}$.
+\IF{$t=1$}
+\STATE $U_1=G_1/\sqrt{\max(G_1^2,\av G_1^2)+e}$.
+\ELSE
+\STATE $d_M\gets 1-\beta^{t-1}$,\quad $d_N\gets 1-\rho^{t-1}$
+\STATE $B\gets M_{t-1}/d_M$
+\STATE $R\gets r_{t-1}/d_N$,\quad $C\gets c_{t-1}/d_N$
+\STATE Compute $P$ by \eqref{eq:history} and $K$ by \eqref{eq:gain}.
+\STATE $U_t\gets P+\clip_{[-\tau,\tau]}(\omega_t K(G_t-B))$.
+\ENDIF
+\STATE $W_t=(1-\eta_t\lambda)W_{t-1}-\eta_t U_t$.
+\STATE $M_t=\beta M_{t-1}+(1-\beta)G_t$.
+\STATE $r_t=\rho r_{t-1}+(1-\rho)\beta\,\row(E_t^2)$.
+\STATE $c_t=\rho c_{t-1}+(1-\rho)\beta\,\col(E_t^2)$.
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+We use momentum decay $\beta=0.9$ and residual decay $\rho=0.999$. The default mixing weight is $\alpha=0.5$, the clipping threshold is $\tau=2$, and the stabilizer is $e=10^{-16}$. Each rank-two or higher tensor uses its first dimension for rows and flattens the rest into columns. Vectors and scalars use a dense residual with the one-axis gain in Appendix~\ref{app:impl}. A matrix needs $4(mn+m+n)$ bytes of FP32 recurrence state versus $8mn$ for two FP32 moments. Their ratio is $(1+1/m+1/n)/2$. Savings depend on matrix shape and the share of vector parameters. A fused implementation can accumulate axis sums while writing weights and momentum, with derived caches and scratch space accounted for separately.
+
+\subsection{Choice of scales and clipping threshold}
+\paragraph{Why use $B^2+N$ for the historical scale}
+On a constant gradient $g$, both AdamW's corrected second moment and $B^2$ tend to $g^2$. Equation~\eqref{eq:q} would assign only $c_*g^2$ to the dense term and leave $(1-c_*)g^2$ to be compressed. At the decays above, the latter accounts for over 98\% of the scale. Marc keeps $g^2$ at full resolution in this limit. The second clock controls how long an unexpected gradient affects the scale. This choice gives up the exact two-decay identity in exchange for retaining persistent differences between entries.
+
+\paragraph{Why combine global and local squared gains}
+Theorem~\ref{thm:margins} supplies a constraint: the squared gain must be additive across axes if its historical budget is to be known from the margins for every residual table. It leaves a choice within that family. The global term in \eqref{eq:gain} gives every entry at least $\alpha/(v_0+e)$ in squared gain. The row and column terms adapt to local scales, with equal weights so that transposing a block leaves the rule unchanged. Their average is the inverse of the harmonic mean of $a_i+e$ and $b_j+e$. Averaging the scales first and then inverting would generally violate additivity. The analogy to elastic-net mixing concerns only the convex combination: $\alpha$ interpolates between two squared gains. Corollary~\ref{cor:energy} holds throughout $[0,1]$.
+
+\paragraph{Conditional variance after clipping}
+Freeze the history and draw another batch. Only the correction in \eqref{eq:update} can change. The next bound separates its sensitivity to the batch from the maximum variation allowed by clipping.
+\begin{assumption}[Fresh-sample variation]\label{as:variance}
+Let $\F_{t-1}$ contain all information used to predict the update before drawing the current batch. For $t\ge2$, each $G_{t,ij}$ has finite conditional variance $\nu_{t,ij}$ given $\F_{t-1}$.
+\end{assumption}
+\begin{lemma}[Conditional innovation variance]\label{lem:var}
+Under Assumption~\ref{as:variance}, $\Var(P_{ij}\mid\F_{t-1})=0$ and
+\begin{equation}
+\Var(U_{t,ij}\mid\F_{t-1})
+\le\min\{\omega_t^2 K_{ij}^2\nu_{t,ij},\,\tau^2\}.
+\end{equation}
+\end{lemma}
+A useful sufficient condition involves only the margins of the fresh variance. If $\row_i\nu_t\le cR_i$ and $\col_j\nu_t\le cC_j$ for every row and column, then
+\begin{equation}
+\av_{ij}\Var(U_{t,ij}\mid\F_{t-1})
+ \le c\,\omega_t^2 H_N \le c\,\omega_t^2(1-H_B).
+\label{eq:cal}
+\end{equation}
+This follows by applying the nonnegative row, column and global weights in \eqref{eq:gain} to the marginal inequalities. Noise can move between entries without violating this condition. It is an optional, measurable link between history and a new batch.
+\begin{corollary}[Direction envelope]\label{cor:bound}
+Before decoupled shrinkage, $\norm{U_1}_\infty\le1$ and $\norm{U_t}_\infty\le1+\tau$ thereafter.
+\end{corollary}
+The variance result needs no independence across coordinates or unbiasedness of $G_t$. It concerns repeated fresh batches at one frozen history. A clipped correction may also change its mean. For a stationary-point claim we must control its error relative to the gradient of the objective.
+
+
+

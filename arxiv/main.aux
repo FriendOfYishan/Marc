@@ -1,0 +1,141 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\citation{adam}
+\citation{adamw}
+\citation{shazeer18a}
+\citation{lion}
+\citation{eight}
+\citation{ren2021zerooffload}
+\citation{shazeer18a}
+\citation{adamini}
+\citation{lion}
+\HyPL@Entry{0<</S/D>>}
+\newlabel{fig:state}{{1}{1}{Marc stores dense momentum and two vectors of residual statistics, for $mn+m+n$ entries per matrix}{figure.1}{}}
+\citation{adabelief}
+\citation{came}
+\citation{ruckdeschel2010rls}
+\citation{west}
+\newlabel{tab:state}{{1}{2}{State for an $m\times n$ matrix, with $s=m+n$. The middle column gives the statistic used for scaling. Counts exclude gradient buffers and temporary storage}{table.1}{}}
+\newlabel{thm:decomp}{{1}{2}{Common decay}{theorem.1}{}}
+\newlabel{eq:q}{{1}{2}{}{equation.1}{}}
+\newlabel{eq:latent}{{2}{3}{}{equation.2}{}}
+\newlabel{eq:history}{{3}{3}{}{equation.3}{}}
+\newlabel{thm:margins}{{2}{3}{Exactly identifiable weights}{theorem.2}{}}
+\newlabel{eq:budget}{{4}{3}{Exactly identifiable weights}{equation.4}{}}
+\newlabel{eq:gain}{{5}{3}{}{equation.5}{}}
+\newlabel{cor:energy}{{1}{3}{Historical energy budget}{corollary.1}{}}
+\newlabel{eq:update}{{7}{3}{}{equation.7}{}}
+\newlabel{alg:marc}{{1}{4}{}{algorithm.1}{}}
+\newlabel{as:variance}{{1}{4}{Fresh-sample variation}{assumption.1}{}}
+\newlabel{lem:var}{{1}{4}{Conditional innovation variance}{lemma.1}{}}
+\newlabel{eq:cal}{{9}{4}{}{equation.9}{}}
+\newlabel{cor:bound}{{2}{4}{Direction envelope}{corollary.2}{}}
+\newlabel{as:descent}{{2}{4}{Objective and oracle for descent}{assumption.2}{}}
+\citation{biderman2023pythia}
+\citation{penedo2024fineweb}
+\newlabel{prop:station}{{1}{5}{Stationarity with a noise term}{proposition.1}{}}
+\newlabel{eq:rate}{{10}{5}{Stationarity with a noise term}{equation.10}{}}
+\newlabel{sec:experiments}{{5}{5}{}{section.5}{}}
+\newlabel{fig:results}{{2}{6}{Quality and memory on one RTX 3090. (a) Pythia-1B seed 33 on 262,144 validation targets. The lower axis shows paired NLL differences to AdamW on a symmetric log scale outside $\pm 0.005$. (b) Mean full-validation endpoints and final logged optimizer times across two seeds. The shaded range is $\pm 0.00045$ NLL around the AdamW endpoint. (c) ViT paired results for seeds 22, 33, and 44 (circle, square, triangle). Marc* matches Lion's peak learning-rate--decay product}{figure.2}{}}
+\newlabel{tab:results}{{2}{6}{RTX 3090 endpoints. Pythia reports two-seed means on the full held-out splits. GPT and ViT report mean $\pm $ sample SD over three seeds. Peak is allocated GiB, state is B/parameter, and 105M wall time is in minutes. Marc's ViT entry uses the AdamW recipe. Dashes mark methods outside the corresponding comparison}{table.2}{}}
+\newlabel{fig:550m}{{3}{7}{550M FineWeb-Edu validation on one RTX 3090, seed 22. Muon ends at its last archived measurement (297.8M targets, marker). Panel (c) shows the paired Marc--AdamW gap after 100M targets at shared recorded steps}{figure.3}{}}
+\newlabel{fig:mechanisms}{{4}{7}{Residual compression and innovation scaling. (a) Relative Frobenius errors of $B^2+N$ and $B^2+\mathcal C(N)$ against the same-trajectory second moment at 64 (dashed) and 512 (solid) steps of a late 105M continuation. (b) $N=\mathbf 1+uD$ for a $2\times 2$ checkerboard $D$ holds both margins fixed. The additive squared gain has constant energy. (c) Paired three-seed mean endpoint changes in short 30M-model ablations}{figure.4}{}}
+\bibstyle{icml2025}
+\bibdata{references}
+\bibcite{arjevani2023}{{1}{2023}{{Arjevani et~al.}}{{Arjevani, Carmon, Duchi, Foster, Srebro, and Woodworth}}}
+\bibcite{biderman2023pythia}{{2}{2023}{{Biderman et~al.}}{{Biderman, Schoelkopf, Anthony, Bradley, O'Brien, Hallahan, Khan, Purohit, Prashanth, Raff, Skowron, Sutawika, and Van Der~Wal}}}
+\bibcite{can19a}{{3}{2019}{{Can et~al.}}{{Can, Gurbuzbalaban, and Zhu}}}
+\bibcite{cattaneo24a}{{4}{2024}{{Cattaneo et~al.}}{{Cattaneo, Klusowski, and Shigida}}}
+\bibcite{lion}{{5}{2023}{{Chen et~al.}}{{Chen, Liang, Huang, Real, Wang, Pham, Dong, Luong, Hsieh, Lu, and Le}}}
+\bibcite{chezhegov25a}{{6}{2025}{{Chezhegov et~al.}}{{Chezhegov, Yaroslav, Semenov, Beznosikov, Gasnikov, Horv\'{a}th, Tak\'{a}\v {c}, and Gorbunov}}}
+\bibcite{eight}{{7}{2022}{{Dettmers et~al.}}{{Dettmers, Lewis, Shleifer, and Zettlemoyer}}}
+\bibcite{doikov24a}{{8}{2024}{{Doikov et~al.}}{{Doikov, Stich, and Jaggi}}}
+\bibcite{dragomir21a}{{9}{2021}{{Dragomir et~al.}}{{Dragomir, Even, and Hendrikx}}}
+\bibcite{hodgkinson21a}{{10}{2021}{{Hodgkinson \& Mahoney}}{{Hodgkinson and Mahoney}}}
+\bibcite{hu18b}{{11}{2018}{{Hu et~al.}}{{Hu, Wright, and Lessard}}}
+\newlabel{tab:kernel}{{3}{8}{Optimizer time (ms/update) on the RTX 3090. The 30M results average 503 updates. The Pythia-1B column averages the final logged interval across seeds 33 and 44}{table.3}{}}
+\bibcite{jelassi22a}{{12}{2022}{{Jelassi \& Li}}{{Jelassi and Li}}}
+\bibcite{jiang2023adasps}{{13}{2023}{{Jiang \& Stich}}{{Jiang and Stich}}}
+\bibcite{adam}{{14}{2015}{{Kingma \& Ba}}{{Kingma and Ba}}}
+\bibcite{koloskova23a}{{15}{2023}{{Koloskova et~al.}}{{Koloskova, Hendrikx, and Stich}}}
+\bibcite{kulunchakov19a}{{16}{2019}{{Kulunchakov \& Mairal}}{{Kulunchakov and Mairal}}}
+\bibcite{li20n}{{17}{2020}{{Li et~al.}}{{Li, Wang, and Giannakis}}}
+\bibcite{li22q}{{18}{2022}{{Li \& Liu}}{{Li and Liu}}}
+\bibcite{liu26f}{{19}{2026}{{Liu}}{{}}}
+\bibcite{loizou2021}{{20}{2021}{{Loizou et~al.}}{{Loizou, Vaswani, Hadj~Laradji, and Lacoste-Julien}}}
+\bibcite{adamw}{{21}{2019}{{Loshchilov \& Hutter}}{{Loshchilov and Hutter}}}
+\bibcite{came}{{22}{2023}{{Luo et~al.}}{{Luo, Ren, Zheng, Jiang, Jiang, and You}}}
+\bibcite{mai20b}{{23}{2020}{{Mai \& Johansson}}{{Mai and Johansson}}}
+\bibcite{mai21a}{{24}{2021}{{Mai \& Johansson}}{{Mai and Johansson}}}
+\bibcite{mendler-dunner20a}{{25}{2020}{{Mendler-D{\"u}nner \& Lucchi}}{{Mendler-D{\"u}nner and Lucchi}}}
+\bibcite{naganuma26a}{{26}{2026}{{Naganuma et~al.}}{{Naganuma, Gupta, Briki, Mitliagkas, Rish, Raman, and Shi}}}
+\bibcite{oikonomidis25a}{{27}{2025}{{Oikonomidis et~al.}}{{Oikonomidis, Quan, Laude, and Patrinos}}}
+\bibcite{orvieto2022decsps}{{28}{2022}{{Orvieto et~al.}}{{Orvieto, Lacoste-Julien, and Loizou}}}
+\bibcite{pan24e}{{29}{2024}{{Pan et~al.}}{{Pan, Li, Liu, Sun, Sun, Chen, and Qu}}}
+\bibcite{paquette2020}{{30}{2020}{{Paquette \& Scheinberg}}{{Paquette and Scheinberg}}}
+\bibcite{penedo2024fineweb}{{31}{2024}{{Penedo et~al.}}{{Penedo, Kydl{\'i}{\v c}ek, Ben~Allal, Lozhkov, Mitchell, Raffel, von Werra, and Wolf}}}
+\bibcite{ren2021zerooffload}{{32}{2021}{{Ren et~al.}}{{Ren, Rajbhandari, Aminabadi, Ruwase, Yang, Zhang, Li, and He}}}
+\bibcite{ruckdeschel2010rls}{{33}{2010}{{Ruckdeschel}}{{}}}
+\bibcite{sa15}{{34}{2015}{{Sa et~al.}}{{Sa, Re, and Olukotun}}}
+\bibcite{sclocchi23a}{{35}{2023}{{Sclocchi et~al.}}{{Sclocchi, Geiger, and Wyart}}}
+\bibcite{shazeer18a}{{36}{2018}{{Shazeer \& Stern}}{{Shazeer and Stern}}}
+\bibcite{simsekli19a}{{37}{2019}{{Simsekli et~al.}}{{Simsekli, Sagun, and Gurbuzbalaban}}}
+\bibcite{smith20a}{{38}{2020}{{Smith et~al.}}{{Smith, Elsen, and De}}}
+\bibcite{song21d}{{39}{2021}{{Song et~al.}}{{Song, Wright, and Diakonikolas}}}
+\bibcite{staib19a}{{40}{2019}{{Staib et~al.}}{{Staib, Reddi, Kale, Kumar, and Sra}}}
+\bibcite{vaswani2019}{{41}{2019}{{Vaswani et~al.}}{{Vaswani, Mishkin, Laradji, Schmidt, Gidel, and Lacoste-Julien}}}
+\bibcite{vaswani22a}{{42}{2022}{{Vaswani et~al.}}{{Vaswani, Dubois-Taine, and Babanezhad}}}
+\bibcite{vaswani26a}{{43}{2026}{{Vaswani et~al.}}{{Vaswani, Sun, and Babanezhad~Harikandeh}}}
+\bibcite{vyas24a}{{44}{2024}{{Vyas et~al.}}{{Vyas, Morwani, Zhao, Kaplun, Kakade, and Barak}}}
+\bibcite{wang26dg}{{45}{2026}{{Wang et~al.}}{{Wang, Li, Chen, Zeng, Yang, Yu, Ma, and Shen}}}
+\bibcite{wang25b}{{46}{2025}{{Wang \& Aitchison}}{{Wang and Aitchison}}}
+\bibcite{noisegeometry}{{47}{2020}{{Wen et~al.}}{{Wen, Luk, Gazeau, Zhang, Chan, and Ba}}}
+\bibcite{west}{{48}{1979}{{West}}{{}}}
+\bibcite{xie24e}{{49}{2024}{{Xie \& Li}}{{Xie and Li}}}
+\bibcite{xie21h}{{50}{2021}{{Xie et~al.}}{{Xie, Yuan, Zhu, and Sugiyama}}}
+\bibcite{yu19c}{{51}{2019}{{Yu \& Jin}}{{Yu and Jin}}}
+\bibcite{adamini}{{52}{2025}{{Zhang et~al.}}{{Zhang, Chen, Li, Ding, Wu, Kingma, Ye, Luo, and Sun}}}
+\bibcite{zhou18c}{{53}{2018}{{Zhou et~al.}}{{Zhou, Shang, and Cheng}}}
+\bibcite{adabelief}{{54}{2020}{{Zhuang et~al.}}{{Zhuang, Tang, Ding, Tatikonda, Dvornek, Papademetris, and Duncan}}}
+\newlabel{app:resid}{{A}{12}{}{appendix.A}{}}
+\newlabel{app:margins}{{B}{13}{}{appendix.B}{}}
+\newlabel{eq:rectangle}{{12}{13}{}{equation.12}{}}
+\newlabel{app:noise}{{C}{13}{}{appendix.C}{}}
+\citation{mai21a,koloskova23a}
+\newlabel{app:descent}{{D}{14}{}{appendix.D}{}}
+\newlabel{eq:floor}{{13}{14}{}{equation.13}{}}
+\citation{vaswani2019}
+\newlabel{app:relative}{{D.4}{15}{}{subsection.D.4}{}}
+\newlabel{eq:relative}{{15}{15}{}{equation.15}{}}
+\citation{zhou18c,hu18b,kulunchakov19a}
+\citation{li20n}
+\citation{dragomir21a,song21d}
+\citation{pan24e}
+\citation{arjevani2023}
+\citation{sa15}
+\citation{can19a,mai20b}
+\citation{oikonomidis25a,vaswani26a}
+\citation{loizou2021,orvieto2022decsps}
+\citation{vaswani2019,paquette2020}
+\citation{jiang2023adasps,vaswani22a}
+\citation{yu19c}
+\citation{naganuma26a}
+\citation{simsekli19a,hodgkinson21a}
+\citation{li22q}
+\citation{chezhegov25a,wang26dg}
+\citation{liu26f}
+\newlabel{app:impl}{{E}{16}{}{appendix.E}{}}
+\newlabel{app:scope}{{F}{16}{}{appendix.F}{}}
+\citation{staib19a}
+\citation{mendler-dunner20a,doikov24a}
+\citation{cattaneo24a,xie24e}
+\citation{wang25b}
+\citation{noisegeometry,smith20a,sclocchi23a,vyas24a}
+\citation{xie21h,jelassi22a}
+\newlabel{app:experiments}{{G}{17}{}{appendix.G}{}}
+\newlabel{tab:cpt-seeds}{{4}{17}{Pythia-1B end points by seed}{table.4}{}}
+\newlabel{fig:pythia-replay}{{5}{18}{Paired seed-44 Pythia-1B replay on a single RTX 3090. Both curves use the 262,144-target validation slice at the shared recorded steps}{figure.5}{}}
+\newlabel{tab:550m}{{5}{18}{550M FineWeb-Edu pretraining on one RTX 3090, seed 22. The Muon learning rate is the base value before shape scaling}{table.5}{}}
+\newlabel{tab:vit-seeds}{{6}{18}{ViT-S/4 test top-1 accuracy (\%) by seed}{table.6}{}}
+\gdef \@abspage@last{19}

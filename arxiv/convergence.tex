@@ -1,0 +1,43 @@
+\section{Convergence Analysis}
+Let $w$ stack all $d$ trained coordinates, $h_t=\nabla F(w_{t-1})$, and let $G_t$ now denote the stacked input. The previous section bounded the size of an update. Descent also depends on its direction. We control the distance between the stored momentum and the current objective gradient, then carry this error through one smooth descent step.
+
+\begin{assumption}[Objective and oracle for descent]\label{as:descent}
+$F$ is $L$-smooth and lower bounded by $F_*$. The input satisfies $\norm{G_t}_\infty\le g_*$ almost surely and $(\E\norm{G_t-h_t}_2^2)^{1/2}\le\delta$ at all steps. Use a constant $\eta>0$, fixed Marc hyperparameters and $\lambda=0$.
+\end{assumption}
+Here $\delta$ measures the error after any gradient preprocessing. For independent unbiased samples with bounded total variance $\sigma^2$, a batch of size $b$ gives $\delta^2\le\sigma^2/b$ before any biased preprocessing, subject also to the assumed input bound.
+
+\begin{proposition}[Stationarity with a noise term]\label{prop:station}
+Under Assumption~\ref{as:descent}, let $D=\sqrt d(1+\tau)$ and let $q$ be the maximum of $1$ and $\min(m,n)$ over matrix blocks. Define
+\[
+\gamma=[e+g_*^2(1+4\beta q)]^{-1/2},\qquad
+s=\frac{2L\eta D/(1-\beta)+3\delta}{\sqrt e}.
+\]
+For $T\ge2$ and $\Delta_1=\E F(w_1)-F_*$ finite,
+\begin{align}
+\frac1{T-1}\sum_{t=2}^T\E\norm{h_t}_2^2
+\le \frac{2\Delta_1}{\gamma\eta(T-1)}
++\frac{L\eta D^2}{\gamma}+\frac{s^2}{\gamma^2}.
+\label{eq:rate}
+\end{align}
+\end{proposition}
+\paragraph{Rate.} With $\eta\asymp T^{-1/2}$ and $\delta^2=O(T^{-1/2})$, the average squared gradient is $O(T^{-1/2})$ for fixed dimension, stabilizer and bounded initial gap. Exact gradients qualify; independent noisy samples may require $\Theta(\sqrt T)$ draws per step. Constant noise leaves a floor. Appendix~\ref{app:descent} derives the bound, including its potentially large $1/e$ dependence and the effect of decoupled decay. Appendix~\ref{app:relative} gives a fixed-batch guarantee under small relative oracle error.
+
+
+\paragraph{Proof of the descent bound.}
+Write $P=A_tB$ with $A_t$ the diagonal historical multiplier in \eqref{eq:history}. Bounded gradients imply $\gamma I\preceq A_t\preceq I/\sqrt e$ (Appendix~\ref{app:descent}). Each step moves at most $\eta D$, so a gradient $k$ steps old differs from $h_t$ by at most $kL\eta D$. Averaging over momentum weights gives
+$(\E\|B-h_t\|^2)^{1/2}\le L\eta D/(1-\beta)+\delta$.
+For clarity, write $\|X\|_{\mathrm{rms}}=(\E\|X\|_2^2)^{1/2}$. There are two errors to bound. The historical direction contributes $A_t(B-h_t)$. The correction has magnitude at most $\|G_t-B\|_2/\sqrt e$, since clipping fixes zero, $\omega_t\le1$ and $K\le1/\sqrt e$. Thus
+\begin{align*}
+ \sqrt e\,\|U_t-A_th_t\|_{\mathrm{rms}}
+ &\le \|B-h_t\|_{\mathrm{rms}}+\|G_t-B\|_{\mathrm{rms}}\\
+ &\le 2\|B-h_t\|_{\mathrm{rms}}+\delta
+ \le \sqrt e\,s .
+\end{align*}
+The descent term now contains a positive quadratic form, $\langle h_t,A_th_t\rangle\ge\gamma\|h_t\|_2^2$. The remaining inner product with $U_t-A_th_t$ can have either sign. Smoothness and Young's inequality now give
+\[
+\E[F(w_t)-F(w_{t-1})]\le
+-\tfrac{\eta\gamma}{2}\E\|h_t\|^2+
+\tfrac{\eta s^2}{2\gamma}+\tfrac{L\eta^2D^2}{2}.
+\]
+Summing from $2$ to $T$ proves \eqref{eq:rate}. To reach average squared gradient at most $\varepsilon$, the stated schedule takes $O(\varepsilon^{-2})$ updates and, with independent batches of size $\Theta(\sqrt T)$, $O(\varepsilon^{-3})$ sample gradients.
+

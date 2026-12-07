@@ -1,0 +1,29 @@
+\section{Introduction}
+Adam maintains two moving averages for each trainable parameter. The first smooths gradients to form an update direction, and the second tracks their squares to set a coordinatewise scale \citep{adam}. AdamW decouples weight decay from the gradient update and retains both statistics \citep{adamw}. Both states persist across training steps and grow linearly with the number of parameters. For one billion trainable parameters, two FP32 moments alone occupy about 8 GB, in addition to the memory used by weights, gradients, and activations.
+
+Several approaches reduce this cost. Adafactor stores row and column statistics of a matrix second moment and reconstructs it with a rank-one outer product, reducing its state from $mn$ to $m+n$ entries \citep{shazeer18a}. Lion uses the sign of a weighted combination of the current gradient and past momentum and dispenses with a second moment \citep{lion}. Blockwise quantization reduces the precision of each state value \citep{eight}. ZeRO-Offload moves optimizer state and update computation to the CPU to free device memory \citep{ren2021zerooffload}. Factoring the second moment retains coordinatewise scaling, but entries with the same row and column statistics receive the same scale even when their gradient histories differ.
+
+Part of this scale information is already in the momentum. When the two moments start at zero and share a decay, the second moment satisfies $V_t=M_t^2+N_t$, where $N_t$ accumulates squared errors in predicting the current gradient from the previous momentum (Theorem~\ref{thm:decomp}). Marc retains $M_t$ entrywise and stores only the row and column means of $N_t$ (Figure~\ref{fig:state}). This preserves coordinate differences captured by momentum. The same means can also determine how much historical residual energy a gain would pass. If the squared gain is a sum of a row term and a column term, its weighted energy is exactly recoverable, even when the residual matrix is not. Marc uses this property to scale a clipped correction from the current gradient.
+
+\begin{figure}[!ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(205,45)
+\put(4,14){\colorbox{blue!16}{\makebox(54,21){$M$}}}
+\put(76,23){$+$}
+\put(98,12){\colorbox{teal!24}{\makebox(6,25){$r$}}}
+\put(124,23){$+$}
+\put(143,21){\colorbox{teal!24}{\makebox(49,6){$c$}}}
+\put(4,0){\makebox(60,10){$m\times n$}}
+\put(84,0){\makebox(40,10){$m\times1$}}
+\put(143,0){\makebox(54,10){$1\times n$}}
+\end{picture}
+\caption{Marc stores dense momentum and two vectors of residual statistics, for $mn+m+n$ entries per matrix.}\label{fig:state}
+\end{figure}
+
+\subsection{Contributions}
+\begin{itemize}
+\item We derive the exact residual decomposition for equal decays and the sharp coefficient on squared momentum for unequal decays.
+\item We characterize which weighted energies survive row--column compression and use this result to design an additive squared gain for the clipped innovation.
+\item We analyze stationarity under controlled gradient error and measure the effects of this update on loss, accuracy, state size, and runtime in language and vision training.
+\end{itemize}

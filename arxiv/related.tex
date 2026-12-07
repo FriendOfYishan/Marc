@@ -1,0 +1,23 @@
+\section{Related Work}
+\paragraph{Compressing the scale.}
+Adafactor estimates an entry's mean squared gradient from its row mean, its column mean and the matrix mean \citep{shazeer18a}. Marc borrows this reconstruction. Adam-mini instead assigns a shared scale to a group of parameters \citep{adamini}. Lion takes the sign of a smoothed gradient and stores no scale \citep{lion}. Table~\ref{tab:state} compares the state these choices require.
+\begin{table}[!ht]
+\caption{State for an $m\times n$ matrix, with $s=m+n$. The middle column gives the statistic used for scaling. Counts exclude gradient buffers and temporary storage.}\label{tab:state}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llr@{}}\toprule
+Method & Stored scale & Scalars\\\midrule
+AdamW & Entrywise mean square & $2mn$\\
+Adafactor$^*$ & Factored mean square & $s$\\
+Lion & None & $mn$\\
+Adam-mini$^\dagger$ & Group mean square & $mn+k$\\
+CAME & Two factored statistics & $mn+2s$\\
+\textbf{Marc} & Factored squared error & $mn+s$\\\bottomrule
+\end{tabular*}
+\par\smallskip\raggedright\footnotesize $^*$Optional momentum adds $mn$. $^\dagger$For a block with $k$ shared scales.
+\end{table}
+
+\paragraph{Residuals in adaptive updates}
+AdaBelief scales the gradient using its deviation from momentum \citep{adabelief}. CAME first normalizes the gradient, then uses deviations of the normalized update to estimate confidence \citep{came}. Marc takes the residual earlier, when both the gradient and its predicted value are still in gradient units. Its squared magnitude supplies the part of the second moment missing from squared momentum.
+
+\paragraph{Clipping the innovation}
+In robust filtering, an innovation is the difference between an observation and its predicted value. The rLS filter bounds the norm of the gain-weighted innovation before adding it to the predicted state \citep[Eq.~(3.1)]{ruckdeschel2010rls}. In Marc, the predicted gradient is $B$, so the innovation is $G_t-B$. We scale it by $\omega_t K$, clip each coordinate, and add the correction to the historical direction $P$. The choice of $K$ follows from the residual statistics Marc retains: an additive squared gain lets us compute the weighted historical residual energy from row and column means alone (Theorem~\ref{thm:margins}).

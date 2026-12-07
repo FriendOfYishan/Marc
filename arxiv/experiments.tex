@@ -1,0 +1,98 @@
+\section{Experiments}\label{sec:experiments}
+
+\subsection{Protocol and memory accounting}
+We run the language and vision comparisons on a single RTX 3090. Within each paired seed, optimizers use the same initialization, data order, and held-out examples. Pythia-1B \citep{biderman2023pythia} continues from a common pretrained checkpoint for 41.77M FineWeb-Edu targets \citep{penedo2024fineweb}. The 105M and 550M GPT models start from random initialization and train for 300M and 1B targets, respectively. ViT-S/4 trains from scratch on CIFAR-100 for 150 epochs. The Pythia and 105M learning rates come from short runs on a separate seed. The 550M runs use fixed transfer recipes, and the vision comparison reports the shared AdamW recipe and a separate decay-matched Lion comparison. Appendix~\ref{app:experiments} specifies the settings, seed counts, and evaluation windows.
+
+We count persistent optimizer tensors, including Marc's derived caches, in bytes per parameter. Peak allocated memory is the maximum tensor allocation during the run and includes weights, gradients, activations, and workspace. We report CUDA-event timing around \texttt{optimizer.step} separately from elapsed time, which also includes evaluation and checkpoint overhead. Language model comparisons use terminal held-out negative log-likelihood (NLL), with validation curves evaluated at shared recorded steps.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{results.pdf}
+\caption{Quality and memory on one RTX 3090. (a) Pythia-1B seed 33 on 262,144 validation targets. The lower axis shows paired NLL differences to AdamW on a symmetric log scale outside $\pm0.005$. (b) Mean full-validation endpoints and final logged optimizer times across two seeds. The shaded range is $\pm0.00045$ NLL around the AdamW endpoint. (c) ViT paired results for seeds 22, 33, and 44 (circle, square, triangle). Marc* matches Lion's peak learning-rate--decay product.}
+\label{fig:results}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{RTX 3090 endpoints. Pythia reports two-seed means on the full held-out splits. GPT and ViT report mean $\pm$ sample SD over three seeds. Peak is allocated GiB, state is B/parameter, and 105M wall time is in minutes. Marc's ViT entry uses the AdamW recipe. Dashes mark methods outside the corresponding comparison.}
+\label{tab:results}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Pythia-1B continued pretraining}
+&\multicolumn{4}{c}{105M GPT from scratch}
+& ViT-S/4\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-10}
+Method & Val NLL & Test NLL & Peak & Opt.\ ms & Val NLL & State & Peak & Wall & Test top-1 (\%)\\
+\midrule
+\resultrows{main-results.tex}
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\subsection{Results across scales and modalities}
+\paragraph{Pythia-1B continued pretraining.}
+Marc uses 4.009 B/parameter of optimizer state, compared with 8.000 for fused AdamW, and reduces peak allocation from 17.10 to 13.34 GiB (22.0\%). The paired gaps in full-validation NLL are $+0.00039$ and $+0.00036$, and the mean full-test gap is $+0.00034$. Lion uses comparable state and finishes 0.0183 validation NLL above Marc. The 8-bit AdamW run reaches similar loss with 2.032 B/parameter of state and a peak of 11.48 GiB. Its sampled optimizer step takes 54.3 ms versus Marc's 27.2 ms (Figure~\ref{fig:results} and Table~\ref{tab:results}). The smaller validation slice tracks training progress, while all endpoint differences in this paragraph use the full held-out splits.
+
+In a separate paired seed-44 replay with denser evaluation, the terminal gap is $+0.00032$ on the 262,144-target slice. Its two runs follow the same budget and recipe as the seed-44 endpoint comparison. Figure~\ref{fig:pythia-replay} gives the denser trajectory. The full-split endpoints and timing use the original runs.
+
+\paragraph{105M training from scratch.}
+Marc averages 3.5240 validation NLL, 0.0217 above AdamW across the three seeds, while using about half the optimizer state. Adafactor, Lion, 8-bit AdamW and Adam-mini all finish at lower mean NLL than Marc. Marc improves on CAME by 0.1072 NLL and takes 18.7\% less pure training time. The difference in mean elapsed time is 18.9 minutes (Table~\ref{tab:results}). Together the comparisons show that the quality cost and the fastest implementation depend on the training setting.
+
+\paragraph{550M training from scratch.}
+At 1B targets, Marc reaches 3.0475 validation NLL and 3.0164 test NLL, compared with 3.0323 and 3.0014 for AdamW. The peak drops from 10.70 to 8.59 GiB. AdamW and Marc consume 30.82 and 30.38 hours of pure training time, respectively. In this seed-22 run, the late validation gap narrows as training approaches its endpoint (Figure~\ref{fig:550m}).
+
+At the latest checkpoint shared by all five archived runs (297.8M targets), Muon reaches 3.3371 validation NLL, compared with 3.4337 for AdamW and 3.4458 for Marc. It takes 12.32 hours of pure training time to reach that checkpoint, versus 9.13 and 9.05 hours for AdamW and Marc. The result separates performance per token from progress per hour under these implementations. Lion and Adam-mini finish at 4.2154 and 6.1326 NLL at the fixed learning rates in Table~\ref{tab:550m}. Those outcomes describe this recipe and seed.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fineweb-550m.pdf}
+\caption{550M FineWeb-Edu validation on one RTX 3090, seed 22. Muon ends at its last archived measurement (297.8M targets, marker). Panel (c) shows the paired Marc--AdamW gap after 100M targets at shared recorded steps.}
+\label{fig:550m}
+\end{figure*}
+
+Using Muon's last recorded NLL as a threshold, the first saved checkpoints at or below it occur at 373.3M targets for AdamW and 392.2M for Marc. Their pure training times are 11.46 and 11.92 hours, respectively. This comparison uses the first observed crossing and excludes the cost of validation from all three times.
+
+\paragraph{ViT-S/4 image classification.}
+With the AdamW recipe, Marc improves test top-1 by 4.30, 2.94, and 4.46 percentage points. At the same peak learning-rate--decay product as Lion, the differences are $+0.71$, $-0.63$, and $+27.06$ points. Lion's 35.65\% result on seed 44 accounts for most of that comparison's mean gap. Figure~\ref{fig:results}(c) shows the paired trials.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{mechanisms.pdf}
+\caption{Residual compression and innovation scaling. (a) Relative Frobenius errors of $B^2+N$ and $B^2+\mathcal C(N)$ against the same-trajectory second moment at 64 (dashed) and 512 (solid) steps of a late 105M continuation. (b) $N=\mathbf 1+uD$ for a $2\times2$ checkerboard $D$ holds both margins fixed. The additive squared gain has constant energy. (c) Paired three-seed mean endpoint changes in short 30M-model ablations.}
+\label{fig:mechanisms}
+\end{figure*}
+
+\subsection{Mechanistic checks and ablations}
+\paragraph{Cost of residual approximation.}
+In a late 105M continuation, we accumulate the conventional second moment and Marc's dense residual on the same gradients. Across four matrices and two observations, the relative Frobenius error of $B^2+N$ is 5.3--8.1\%. Factoring the residual gives 9.5--64.7\% (Figure~\ref{fig:mechanisms}(a)). Thus the practical two-decay proxy and its factorization each contribute to the discrepancy. A double-precision numerical check of the exact unequal-decay decomposition in Appendix~\ref{app:resid} gives a maximum relative error of $4.62\times10^{-16}$.
+
+\paragraph{Identifiable historical energy.}
+With both margins held fixed, changing the checkerboard amplitude changes the coordinatewise gain's weighted energy with slope $1/12$. The additive squared gain remains at 0.4 for the same residual family (Figure~\ref{fig:mechanisms}(b)). This is a controlled example of the information available to a margin-only optimizer. The clipping guarantee concerns the current innovation at a fixed history (Lemma~\ref{lem:var}).
+
+\paragraph{Component interventions.}
+On a 30M WikiText-2 Transformer trained for 4.12M tokens, removing coordinatewise clipping increases mean validation NLL by 0.1327. Replacing the gain with a coordinatewise scale increases it by 0.0953, while dropping the global gain term increases it by 0.0183. All use the same learning rate as the reference method (Figure~\ref{fig:mechanisms}(c)). Replacing the gain affects both margin identifiability and the update's numerical values. The ablation measures their combined training effect under the short-run recipe.
+
+\subsection{Fused kernel throughput}
+The single-pass Triton implementation collects partial row and column sums of squared momentum and prediction error during parameter and momentum writeback. Auxiliary reductions update the axis statistics and derived scale caches for the next iteration. This design reuses the dense reads and writes of the optimizer update.
+
+\begin{table}[!ht]
+\caption{Optimizer time (ms/update) on the RTX 3090. The 30M results average 503 updates. The Pythia-1B column averages the final logged interval across seeds 33 and 44.}
+\label{tab:kernel}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Implementation & 30M & Pythia-1B\\
+\midrule
+Marc, PyTorch reference & 27.71 & --\\
+Marc, multi-pass Triton & 7.28 & --\\
+Marc, single-pass Triton & -- & 27.2\\
+Fused AdamW & 2.19 & 67.7\\
+AdamW 8-bit & -- & 54.3\\
+Lion & -- & 93.5\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On Pythia-1B, the measured optimizer step takes 27.2 ms, compared with 67.7 ms for fused AdamW and 54.3 ms for 8-bit AdamW. The reduction relative to fused AdamW is $2.49\times$ for the optimizer step, with a total elapsed time of 165.7 versus 168.9 minutes. At 30M, the multi-pass implementation reduces the reference Marc optimizer time from 27.71 to 7.28 ms, with fused AdamW at 2.19 ms (Table~\ref{tab:kernel}). A 21-step check of the reference and multi-pass implementations on identical gradients gives a maximum absolute parameter difference of $1.67\times10^{-6}$.

@@ -1,0 +1,217 @@
+\section{Online Decomposition and the Choice of Compression Target}
+\label{app:resid}
+We use ordinary Euclidean norms after vectorizing a tensor. Matrix squares in the moment recurrences are entrywise. For a matrix $X$, let $\av X=(mn)^{-1}\sum_{ij}X_{ij}$, and write $\row X$ and $\col X$ for its vectors of row and column means. Throughout the proofs $e>0$ lies \emph{inside} each squared scale. The claims about stored statistics are in exact arithmetic.
+
+\subsection{Sharp coefficient for unequal decays}
+\begin{proof}
+Fix a coordinate and a horizon $t$. With $u_k=G_{t-k}$, $p_k=(1-a)a^k$ and $w_k=(1-b)b^k$, the zero initial conditions give $M_t=\sum_k p_ku_k$ and $V_t=\sum_k w_ku_k^2$, where $0\le k<t$. Weighted Cauchy--Schwarz yields
+\[
+ M_t^2=\left(\sum_k(p_k/\sqrt{w_k})(\sqrt{w_k}u_k)\right)^2
+ \le V_t\sum_k p_k^2/w_k=V_t/c_t .
+\]
+Choose $u_k=s(a/b)^k$ with $s\ne0$, interpreting zeroth powers as one. The two factors in Cauchy--Schwarz are proportional as vectors in $k$ and $M_t\ne0$. Hence $c_t$ is attained. Summing the geometric series gives the stated infimum when $a^2/b<1$. At equality the sum is $t$, and above one it grows exponentially, so in both regimes the uniform coefficient is zero. For any $c>c_*$ choose a finite $t$ with $c_t<c$ and use its equality path. This proves sharpness even when the infimum is only approached.
+
+To obtain an independent online residual, put $m=M_{t-1},g=G_t$ and subtract $b(V_{t-1}-cm^2)$ from $V_t-cM_t^2$. The resulting quadratic $Am^2+Bmg+Cg^2$ has
+\[
+ A=c(b-a^2),\quad B=-2ca(1-a),\quad C=1-b-c(1-a)^2 .
+\]
+Its determinant is $AC-B^2/4=c[(b-a^2)(1-b)-cb(1-a)^2]$. For $b>a^2$ the unique nonzero root is $c_*$. Substitution gives precisely the nonnegative square in \eqref{eq:q}. Induction from zero gives the identity, and subtraction gives the error transfer. If $b=0$ and $a>0$, the path $(1,0)$ forces a zero all-horizon coefficient. If both are zero, $V_t=M_t^2$ and the sharp coefficient is one.
+\end{proof}
+In the following matched-decay calculation write $a=b=\beta$. The historical distribution then has remaining mass $\beta^t$ on the zero initial observation.
+
+
+\paragraph{Two clocks and bias correction.}
+Let $z=1-\beta^t>0$, $\widehat V=V_t/z$ and $\widehat M=M_t/z$. Even with $\rho=\beta$, normalization yields
+\begin{equation}
+\widehat V-\widehat M^2=Q_t/z-(1-z)\widehat M^2 .
+\end{equation}
+Thus $\widehat M^2+Q_t/z$ differs from $\widehat V$ by $\beta^t\widehat M^2$. When $\rho\ne\beta$, the latent stored energy has weights $\beta(1-\rho)\rho^{t-s}$ on $(G_s-M_{s-1})^2$ instead of $\beta(1-\beta)\beta^{t-s}$. No common bias-correction scalar equates these sequences of weights in general. The implementation deliberately uses the faster average for direction and a longer energy history for scale.
+
+\subsection{Two Equal-Budget Comparisons}
+For $X\ge0$, use $\recon(X)_{ij}=(\row_iX)(\col_jX)/\av X$ if $\av X>0$, and $\recon(0)=0$. Set $\EE(X)=\|\recon(X)-X\|_F$. This diagnostic reconstruction has no denominator floor. Homogeneity $\recon(cX)=c\recon(X)$ for $c\ge0$ implies $\EE(cX)=c\EE(X)$.
+
+\paragraph{Persistent signal.}
+Fix $G_s=G$ for $1\le s\le t$ and set $z=1-\beta^t$. Then $M_t=zG$, $V_t=zG^2$ and $Q_t=z(1-z)G^2$. The direct error is $z\EE(G^2)$ and the residual error is $z(1-z)\EE(G^2)$. Their ratio, when defined, is exactly $\beta^t$. For example $G=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ has constant row and column mean square $5/2$, while its actual squared entries are $4$ and $1$. The improvement grows as momentum learns the pattern. When $\EE(G^2)=0$, both reconstructions are exact.
+
+\paragraph{Sign reversals.}
+Take $G_1=\boldsymbol{1}$ and $G_2=\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$. Then $V_2=(1-\beta^2)\boldsymbol{1}$ and $\EE(V_2)=0$. On the diagonal, $M_2=(1-\beta)(\beta+1)$; off the diagonal it is $(1-\beta)(\beta-1)$. The squared diagonal and off-diagonal entries differ by $4\beta(1-\beta)^2>0$ for $0<\beta<1$. Hence $Q_2=V_2-M_2^2$ has two distinct values and equal row and column averages. Its product table is constant, giving $\EE(Q_2)>0$. The examples compare reconstruction on the same trace. Independent training runs need not visit the same points.
+
+\section{Which Residual Budgets Survive Compression?}
+\label{app:margins}
+\subsection{Proof of Theorem 2}
+\begin{proof}
+Write $\ip{A}{N}_{\av}=(mn)^{-1}\sum_{ij}A_{ij}N_{ij}$. If $A_{ij}=x_i+y_j$, sum the $x_i$ terms along rows and the $y_j$ terms along columns. The result is $m^{-1}\sum_i x_iR_i+n^{-1}\sum_j y_j C_j$, which only uses the observed quantities.
+
+Conversely, fix distinct rows $i,k$ and columns $j,\ell$. Let $D$ have entries $+1$ at $(i,j),(k,\ell)$, entries $-1$ at $(i,\ell),(k,j)$, and zeros elsewhere. The all-ones table and $\boldsymbol{1}+uD$ have identical margins and are nonnegative for $|u|\le1$. Identifiability therefore implies
+\begin{equation}
+0=mn\ip{A}{D}_{\av}=A_{ij}-A_{i\ell}-A_{kj}+A_{k\ell}.
+\label{eq:rectangle}
+\end{equation}
+Taking $k=\ell=1$ as reference indices gives $A_{ij}=A_{i1}+A_{1j}-A_{11}$. Choose $x_i=A_{i1}$ and $y_j=A_{1j}-A_{11}$; the reference row and column satisfy this identity directly. If $m=1$ or $n=1$, every weight already has an additive representation. The ambiguity $x_i\mapsto x_i+c$, $y_j\mapsto y_j-c$ leaves both $A$ and the computed budget unchanged.
+\end{proof}
+
+\paragraph{Gains that depend on the observed margins.}
+Fix compatible positive $R,C$. The product table $N^0_{ij}=R_iC_j/\bar R$ is strictly positive and has those margins. Every rectangle admits a sufficiently small perturbation $N^0\pm uD$ inside that set. A gain selected from $B,R,C$ stays fixed as $N$ varies, so the proof applies to each such fixed set. When $R_i=0$ or $C_j=0$, nonnegativity forces the corresponding entries of every feasible table to vanish. Only the submatrix on positive rows and columns is constrained by the converse. For the all-zero table every budget is zero. This explains the universal quantifier in Theorem 2.
+
+\paragraph{An indistinguishability bound.}
+On a compatible pair $N^\pm=N^0\pm uD$, any estimator that sees only the margins must give the same prediction. Its maximum absolute error over the pair is at least $|u|\,|A_{ij}-A_{i\ell}-A_{kj}+A_{k\ell}|/(mn)$, half the distance between the two true budgets. For instance take $m=n=2$, $N^0=\boldsymbol{1}$, $u=1$, and $A$ equal to one on the diagonal and zero off it. The two budgets are $1$ and $0$. The bound $1/2$ is attained by predicting their midpoint. This failure is present with infinite numerical precision.
+
+\subsection{Proof of Corollary 1 and the Denominator Guard}
+\begin{proof}
+Set $X=B^2+N$. Its row means, column means and global mean are $a_i,b_j,v_0$, respectively. Split the squared gain into its global, row and column terms. Direct summation gives
+\[
+\ip{K^2}{X}_{\av}
+=\alpha\frac{v_0}{v_0+e}+
+ \frac{1-\alpha}{2}\left(\frac{1}{m}\sum_i\frac{a_i}{a_i+e}
+ +\frac{1}{n}\sum_j\frac{b_j}{b_j+e}\right).
+\]
+Each ratio belongs to $[0,1]$ and the three shares sum to one. Linearity splits the left side into $H_B+H_N$ with both terms nonnegative. This proves the claim. It also shows how to evaluate $H_N$ directly, by replacing the three numerators on the right by $\bar R,R_i,C_j$.
+\end{proof}
+For $\bar R>0$, the guarded table equals $\recon(N)\bar R/\max(\bar R,\kappa)$. Thus it preserves all margins when $\bar R\ge\kappa$. For $0<\bar R<\kappa$ the budget computed on that table is reduced by the same factor. The direct calculation with $R,C$ above stays exact. Under $B\mapsto cB$, $N\mapsto c^2N$, each gain denominator scales by $c^2$ if the stabilizer scales with it. With fixed $e,\kappa$, scale invariance is approximate away from both floors.
+
+\section{Conditional Noise and the Direction Envelope}
+\label{app:noise}
+\subsection{Proof of Lemma 1}
+\begin{proof}
+Condition on $\F_{t-1}$, and fix a coordinate at $t\ge2$. Write $X=G_{t,ij}$, $b=B_{ij}$, $k=\omega_t K_{ij}$, and $p=P_{ij}$. The last three quantities are constants under the conditioning. Let $X'$ be an independent draw from the same conditional distribution. For $\phi(x)=\clip_{[-\tau,\tau]}(k(x-b))$, the conditional independent-copy identity and the Lipschitz constant $|k|$ give
+\[
+\Var(p+\phi(X)\mid\F_{t-1})
+=\tfrac12\E[(\phi(X)-\phi(X'))^2\mid\F_{t-1}]
+\le\tfrac12 k^2\E[(X-X')^2\mid\F_{t-1}]
+=k^2\nu_{t,ij}.
+\]
+Also $\Var(\phi(X)\mid\F_{t-1})\le\E[\phi(X)^2\mid\F_{t-1}]\le\tau^2$. Take the smaller bound. The history term itself has zero conditional variance. The independent copy is a device in the proof; the algorithm never draws it.
+\end{proof}
+Summing coordinate variances controls the trace of the conditional covariance without assuming independent entries. For example, if an additional calibration condition $\ip{K^2}{\nu_t}_{\av}\le cH_N$ holds, the mean conditional coordinate variance is at most $c\omega_t^2 H_N$. The algorithm does not impose this condition. If past gradients are all zero and the next batch is a random sign, then $H_N=0$ while the innovation has positive variance. Conversely a deterministic gradient switch can produce nonzero stored residuals and zero fresh variance.
+
+\paragraph{A cost of clipping.}
+At a zero history with $k>0$, take a scalar innovation before clipping equal to $2\tau$ with probability $1/3$ and $-\tau$ otherwise. Its conditional mean is zero. Its conditional mean after clipping is $-\tau/3$. A sample-wise amplitude bound or a variance bound alone cannot establish descent. This is the bias issue that also arises in stochastic gradient clipping \citep{mai21a,koloskova23a}.
+
+\subsection{Proof of Corollary 2}
+\begin{proof}
+At step one $\sqrt{\max(G_{1,ij}^2,\av G_1^2)+e}\ge |G_{1,ij}|$. At every later step $\widetilde N\ge0$ gives $|P_{ij}|\le1$. The absolute value of the clipped summand is bounded by $\tau$. Apply the triangle inequality coordinatewise. A weight-decay displacement $-\eta_t\lambda W_{t-1}$ lies outside this envelope.
+\end{proof}
+
+\section{Descent With a Predictable Historical Scale}
+\label{app:descent}
+We prove Proposition 1 for the actual two-channel update. Let $h_t=\nabla F(w_{t-1})$, and write $\|Z\|_{\mathsf L^2}=(\E\|Z\|_2^2)^{1/2}$ for a random vector. Assume the conditions of the proposition: $F$ is lower bounded and $L$-smooth, $\|G_t\|_\infty\le g_*$ almost surely, $\|G_t-h_t\|_{\mathsf L^2}\le\delta$, and steps are constant. Both clocks are fixed in $[0,1)$. We begin with $\lambda=0$ and bound each term that separates $U_t$ from a positively scaled gradient.
+
+\subsection{The Historical Multiplier Has a Spectral Floor}
+For $t\ge2$ let $\hist_t$ be diagonal with entries $(B_{ij}^2+\widetilde N_{ij}+e)^{-1/2}$ on a matrix and $(B_i^2+N_i+e)^{-1/2}$ on a vector. Thus $P=\hist_tB$. Let $q$ be the largest of $1$ and the smaller matrix dimensions across the optimized blocks. Then, pathwise,
+\begin{equation}
+\gamma I\preceq\hist_t\preceq e^{-1/2}I,\qquad
+\|K\|_\infty\le e^{-1/2},\qquad
+\gamma=[g_*^2(1+4\beta q)+e]^{-1/2}.
+\label{eq:floor}
+\end{equation}
+Indeed, $B$ is a convex combination of past gradients; raw $M$ has a remaining weight on zero. Both are bounded entrywise by $g_*$. The corrected latent $N$ averages $\beta(G_s-M_{s-1})^2$, so $0\le N_{ij}\le4\beta g_*^2$. Each margin is therefore at most $4\beta g_*^2$. Moreover $R_i\le m\bar R$ and $C_j\le n\bar R$. For positive $\bar R$ these inequalities imply
+$\widetilde N_{ij}\le\min(mC_j,nR_i)\le4\beta g_*^2\min(m,n)$; when $\bar R=0$ it vanishes. The dense fallback obeys the same estimate with $q=1$ locally. This proves the two bounds on $\hist_t$. Each component of $K^2$ is a convex combination of reciprocals of numbers at least $e$, proving the remaining bound. In particular the lower multiplier bound uses an upper bound on observed energy; a positive stabilizer by itself gives only the upper multiplier bound.
+
+\subsection{Tracking the Moving Gradient}
+The step envelope gives $\|w_s-w_{s-1}\|_2\le\eta D$ for $D=\sqrt{d}(1+\tau)$, including the first step. Set $p_{ts}=(1-\beta)\beta^{t-1-s}/(1-\beta^{t-1})$ for $1\le s<t$, with exponent zero interpreted as one. Then $B=\sum_{s<t}p_{ts}G_s$. Because the weights sum to one,
+\[
+\|B-h_t\|_{\mathsf L^2}
+\le \sum_{s<t}p_{ts}\|G_s-h_s\|_{\mathsf L^2}
+ +\sum_{s<t}p_{ts}\|h_s-h_t\|_{\mathsf L^2}
+\le\delta+L\eta D\sum_{s<t}p_{ts}(t-s).
+\]
+The final weighted lag is the mean of a geometric random variable on $\{1,2,\ldots\}$, with success probability $1-\beta$, conditioned on a value at most $t-1$. It is at most $1/(1-\beta)$ (also valid for $\beta=0$). Hence $\|B-h_t\|_{\mathsf L^2}\le\delta+L\eta D/(1-\beta)$. This estimate allows biased inputs; it uses no cancellation of past oracle errors.
+
+\subsection{Proof of Proposition 1}
+\begin{proof}
+Coordinatewise clipping fixes zero and is nonexpansive. Since $0<\omega_t\le1$, Equation~\eqref{eq:floor} and the tracking estimate imply
+\begin{align}
+\|U_t-\hist_t h_t\|_{\mathsf L^2}
+&\le e^{-1/2}\|B-h_t\|_{\mathsf L^2}
+  + e^{-1/2}\|G_t-B\|_{\mathsf L^2}\nonumber\\
+&\le e^{-1/2}\{2\|B-h_t\|_{\mathsf L^2}+\delta\}
+ \le e^{-1/2}\{2L\eta D/(1-\beta)+3\delta\}=:s .
+\end{align}
+Put $z_t=U_t-\hist_t h_t$. Young's inequality gives the pathwise descent estimate
+\[
+ h_t^\top U_t\ge\gamma\|h_t\|_2^2-\|h_t\|_2\|z_t\|_2
+ \ge \tfrac{\gamma}{2}\|h_t\|_2^2-\tfrac{1}{2\gamma}\|z_t\|_2^2 .
+\]
+By smoothness, $F(w_t)\le F(w_{t-1})-\eta h_t^\top U_t+L\eta^2D^2/2$. Take expectations, sum from $t=2$ through $T$, use $\E F(w_T)\ge F_*$ and divide by $\gamma\eta(T-1)/2$. This yields
+\[
+\frac{1}{T-1}\sum_{t=2}^T\E\|\nabla F(w_{t-1})\|_2^2
+\le \frac{2(\E F(w_1)-F_*)}{\gamma\eta(T-1)}
+ +\frac{L\eta D^2}{\gamma}+\frac{s^2}{\gamma^2}.
+\]
+Starting at $w_1$ handles the special first update exactly. For a fixed initial point its gap is at most $F(w_0)-F_*+\eta D\|\nabla F(w_0)\|_2+L\eta^2D^2/2$. The bound is also the expected squared gradient at an independently and uniformly sampled iterate from $w_1,\ldots,w_{T-1}$. Substitute $\eta\asymp T^{-1/2}$ and $\delta^2=O(T^{-1/2})$ to obtain the stated decay.
+\end{proof}
+
+\paragraph{Nonzero decoupled decay.}
+Let $\lambda>0$, $0<\eta\lambda\le1$ and suppose $\|w_0\|_2\le W$ for a deterministic $W\ge D/\lambda$. The update implies $\|w_t\|_2\le(1-\eta\lambda)W+\eta D\le W$ by induction. Use $D_\lambda=D+\lambda W$ for the displacement bound. In the tracking step replace $D$ by $D_\lambda$. The error of the full direction relative to $\hist_t h_t$ has $\mathsf L^2$ norm at most
+\[
+s_\lambda=e^{-1/2}\{2L\eta D_\lambda/(1-\beta)+3\delta\}+\lambda W .
+\]
+The same proof gives the displayed stationarity bound with $D_\lambda,s_\lambda$. This is a bound for \emph{the unregularized objective} and retains a shrinkage term. A scalar $\ell_2$ penalty inside the historical preconditioner would generally define a different recursion. Tighter parameter-dependent radii can be used whenever they are established independently.
+
+\paragraph{Sample complexity and limitations.}
+With $b$ independent unbiased gradients per step, bounded single-sample total variance $\sigma^2$ and the required input envelope, $\delta\le\sigma/\sqrt b$. Choosing $b\asymp\sqrt T$ spends $O(T^{3/2})$ individual gradient evaluations over $T$ steps. Thus the iteration rate in Proposition 1 is not an improved stochastic-oracle complexity result. A fixed error bound permits a nonvanishing term of order $\delta^2/e$ inside $s^2$. Sharper small-batch guarantees would require controlling how the mean of the clipped innovation aligns with the objective gradient over time. The finite-variance lemma alone does not provide this control.
+
+\subsection{Fixed Batches Under Relative Oracle Error}
+\label{app:relative}
+A constant-batch regime can give exact stationarity if stochastic error vanishes with the gradient. Retain the bounded-input, smoothness and zero-decay conditions of Proposition 1 and replace the absolute error assumption by
+\[
+\E\|G_t-h_t\|_2^2\le \theta^2\,\E\|h_t\|_2^2 \quad(1\le t\le T).
+\]
+This is a relative error condition on the actual optimizer input. For an unbiased oracle it is a small relative variance condition of the kind motivated by interpolation \citep{vaswani2019}. Define $a_\beta=1+2/\sqrt{1-\beta}$, $\ell=L\eta D/(1-\beta)$, and $r=2a_\beta^2\theta^2/(e\gamma^2)$. If $r<1$, then, for $n_T=T-1$,
+\begin{equation}
+(1-r)\frac{1}{n_T}\sum_{t=2}^{T}\E\|h_t\|_2^2
+\le\frac{2\Delta_1}{\gamma\eta n_T}+\frac{L\eta D^2}{\gamma}
+   +\frac{8\ell^2}{e\gamma^2}+\frac{r}{n_T}\E\|h_1\|_2^2 .
+\label{eq:relative}
+\end{equation}
+Thus $\eta\asymp T^{-1/2}$ gives $O(T^{-1/2})$ in squared stationarity with a fixed batch satisfying the relative error condition. The sufficient threshold is conservative; a tiny $e$ can make it restrictive even when training is well behaved.
+
+\begin{proof}
+For a time-indexed random vector let $\|Z_{i:j}\|_\Sigma^2=\sum_{t=i}^j \E\|Z_t\|_2^2$ and set $\epsilon_t=G_t-h_t$. By convexity,
+\[
+\sum_{t=2}^T\E\Big\|\sum_{s<t}p_{ts}\epsilon_s\Big\|_2^2
+\le\sum_{s=1}^{T-1}\E\|\epsilon_s\|_2^2\sum_{t=s+1}^T p_{ts}
+\le (1-\beta)^{-1}\|\epsilon_{1:T}\|_\Sigma^2 .
+\]
+The last bound follows from $p_{ts}\le\beta^{t-1-s}$. Let $B_t$ denote the historical $B$ used at step $t$. The gradient drift in $B_t-h_t$ is bounded pathwise by $\ell$, so
+$\|(B-h)_{2:T}\|_\Sigma\le(1-\beta)^{-1/2}\|\epsilon_{1:T}\|_\Sigma+\sqrt{n_T}\ell$.
+As in the preceding proof, $z_t=U_t-\hist_t h_t$ satisfies
+\[
+\|z_{2:T}\|_\Sigma\le e^{-1/2}
+\bigl(a_\beta \theta\|h_{1:T}\|_\Sigma+2\sqrt{n_T}\ell\bigr).
+\]
+Squaring with $(u+v)^2\le2u^2+2v^2$ bounds the total error. Substitute it in the summed smooth descent inequality, split $\|h_{1:T}\|_\Sigma^2=\E\|h_1\|_2^2+\|h_{2:T}\|_\Sigma^2$, and move $r\|h_{2:T}\|_\Sigma^2$ to the left. Division by $n_T$ gives \eqref{eq:relative}.
+\end{proof}
+
+
+
+\section{Tensor Shapes and State Accounting}
+\label{app:impl}
+For vectors or scalars, keep a dense accumulator $s_t=\rho s_{t-1}+(1-\rho)\beta(G_t-M_{t-1})^2$. At $t\ge2$ set $N=s_{t-1}/(1-\rho^{t-1})$, $v=B^2+N$, and use
+\[
+P_i=B_i(v_i+e)^{-1/2},\qquad
+K_i^2=\alpha/(\av v+e)+(1-\alpha)/(v_i+e).
+\]
+The first step, clipped innovation, and writeback otherwise agree with the matrix method. The budget becomes $\alpha\,\av v/(\av v+e)+(1-\alpha)\av[v/(v+e)]\le1$. For matrices, one dense pass after the first step can read $W,M,G$, accumulate the row and column sums of $M_t^2$ and $(G_t-M_{t-1})^2$, and write $W_t,M_t$. Reductions update the margins and prepare the scales for the next step. The initial pass additionally needs the global mean of $G_1^2$. Fused reductions, temporary buffers and mixed-precision master weights should be counted explicitly when comparing measured bytes; they do not enter the algebraic state-size identity.
+
+\section{How the Assumptions Compare With Prior Guarantees}
+\label{app:scope}
+\paragraph{Refreshes, geometry, and sample access.}
+The variance in Lemma 1 concerns a single update conditioned on optimizer state. A finite-sum method can control an estimation error over an entire epoch by revisiting components. MiG couples updates for acceleration, while dissipativity and estimate-sequence analyses give tools for studying SVRG-type recursions \citep{zhou18c,hu18b,kulunchakov19a}. Adaptive inner-loop lengths address the tuning burden of these recursions \citep{li20n}. Bregman-gradient and primal--dual methods extend the discussion to different objective geometries and nonsmooth finite sums \citep{dragomir21a,song21d}. Stability of recursive momentum is itself a question about sensitivity to the sampled data across iterations \citep{pan24e}. A variance bound at one history supplies none of the inter-iterate error recursion used in those results. Oracle lower bounds likewise distinguish ordinary stochastic gradients from oracles with additional smoothness or coupled queries \citep{arjevani2023}.
+
+\paragraph{Changing the objective or progress measure.}
+Proposition 1 measures the squared gradient of a smooth objective. Stochastic low-rank factorization can yield global convergence from random initialization under structural sampling conditions \citep{sa15}. Distributional convergence for stochastic momentum and Lyapunov analyses for nonsmooth momentum address other notions of progress \citep{can19a,mai20b}. Generalized smoothness and nonuniform smoothness can justify different analyses of preconditioning or steepest descent \citep{oikonomidis25a,vaswani26a}. In this paper smoothness enters twice, when converting step length to gradient drift and when upper-bounding the one-step change in $F$. A weaker hypothesis must replace both uses.
+
+\paragraph{What adaptive step-size theorems assume.}
+A stochastic Polyak step uses loss information in addition to a gradient \citep{loizou2021,orvieto2022decsps}. Stochastic line searches test proposed steps, with particularly favorable behavior in interpolation regimes \citep{vaswani2019,paquette2020}. Combinations of Polyak steps and line search, or explicit noise-adaptive acceleration, use further information to adjust the step size \citep{jiang2023adasps,vaswani22a}. Our rate fixes the step size across a run. Increasing the batch size can change computation and communication costs differently \citep{yu19c}. A noise scale measured in a dual norm can also depend on the geometry of a sign or spectral optimizer \citep{naganuma26a}. These distinctions motivate stating both the measured quantity and the cost in samples after Proposition 1.
+
+\paragraph{Bounds under heavy tails.}
+Tail-index measurements and multiplicative-noise models have motivated studying stochastic optimization beyond bounded inputs \citep{simsekli19a,hodgkinson21a}. High-probability rates under heavy tails require assumptions on moments and a suitable estimator \citep{li22q}. Clipping has been analyzed for adaptive norm methods and implemented with adaptive thresholds for language-model training \citep{chezhegov25a,wang26dg}; AdaGrad has also been studied directly under heavy-tailed noise \citep{liu26f}. The amplitude conclusion here survives even a very large input. Proposition 1 explicitly assumes a bounded input in order to lower-bound the historical multiplier. Outlier protection of an individual step does not remove this dependence from the proof.
+
+\paragraph{Direction geometry and generalization.}
+Adaptive methods can change saddle escape \citep{staib19a}; spectral and block-diagonal preconditioners use Hessian information or coordinate blocks to shape steps \citep{mendler-dunner20a,doikov24a}. No Hessian estimation is involved in the marginal budget identity. Likewise the implicit bias of Adam and the norm-constrained interpretation of AdamW concern trajectories and their limiting solutions \citep{cattaneo24a,xie24e}. The choice of decay can interact with training horizon and model size \citep{wang25b}. Bound~\eqref{eq:floor} addresses the local size of a multiplier and is insufficient to identify such a limiting solution.
+
+\paragraph{Why a frozen-state variance check is only one diagnostic.}
+Experiments with structured gradient covariance and with stochastic-gradient noise have found its effects sensitive to training regime \citep{noisegeometry,smith20a,sclocchi23a,vyas24a}. Positive--negative momentum deliberately alters gradient noise, and other work studies how momentum changes generalization \citep{xie21h,jelassi22a}. Even two updates with identical coordinate variances may have different cross-coordinate covariances, drift and test loss. For Marc, a frozen-state experiment estimates the population quantity in Lemma 1. Training curves on independent runs are required for claims about optimization quality.
+
+
