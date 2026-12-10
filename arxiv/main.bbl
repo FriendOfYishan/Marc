@@ -1,0 +1,492 @@
+\begin{thebibliography}{54}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Arjevani et~al.(2023)Arjevani, Carmon, Duchi, Foster, Srebro, and
+  Woodworth]{arjevani2023}
+Arjevani, Y., Carmon, Y., Duchi, J.~C., Foster, D.~J., Srebro, N., and
+  Woodworth, B.
+\newblock Lower bounds for non-convex stochastic optimization.
+\newblock \emph{Mathematical Programming}, 199:\penalty0 165--214, 2023.
+\newblock \doi{10.1007/s10107-022-01822-7}.
+\newblock URL \url{https://arxiv.org/abs/1912.02365}.
+
+\bibitem[Biderman et~al.(2023)Biderman, Schoelkopf, Anthony, Bradley, O'Brien,
+  Hallahan, Khan, Purohit, Prashanth, Raff, Skowron, Sutawika, and Van
+  Der~Wal]{biderman2023pythia}
+Biderman, S., Schoelkopf, H., Anthony, Q.~G., Bradley, H., O'Brien, K.,
+  Hallahan, E., Khan, M.~A., Purohit, S., Prashanth, U.~S., Raff, E., Skowron,
+  A., Sutawika, L., and Van Der~Wal, O.
+\newblock {Pythia}: A suite for analyzing large language models across training
+  and scaling.
+\newblock In \emph{International Conference on Machine Learning}, pp.\
+  2397--2430, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v202/biderman23a.html}.
+
+\bibitem[Can et~al.(2019)Can, Gurbuzbalaban, and Zhu]{can19a}
+Can, B., Gurbuzbalaban, M., and Zhu, L.
+\newblock Accelerated linear convergence of stochastic momentum methods in
+  {W}asserstein distances.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\
+   891--901. PMLR, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/can19a.html}.
+
+\bibitem[Cattaneo et~al.(2024)Cattaneo, Klusowski, and Shigida]{cattaneo24a}
+Cattaneo, M.~D., Klusowski, J.~M., and Shigida, B.
+\newblock On the implicit bias of {A}dam.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pp.\  5862--5906. PMLR, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/cattaneo24a.html}.
+
+\bibitem[Chen et~al.(2023)Chen, Liang, Huang, Real, Wang, Pham, Dong, Luong,
+  Hsieh, Lu, and Le]{lion}
+Chen, X., Liang, C., Huang, D., Real, E., Wang, K., Pham, H., Dong, X., Luong,
+  T., Hsieh, C.-J., Lu, Y., and Le, Q.~V.
+\newblock {Symbolic Discovery of Optimization Algorithms}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pp.\
+  49205--49233, 2023.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/9a39b4925e35cf447ccba8757137d84f-Abstract-Conference.html}.
+
+\bibitem[Chezhegov et~al.(2025)Chezhegov, Yaroslav, Semenov, Beznosikov,
+  Gasnikov, Horv\'{a}th, Tak\'{a}\v{c}, and Gorbunov]{chezhegov25a}
+Chezhegov, S., Yaroslav, K., Semenov, A., Beznosikov, A., Gasnikov, A.,
+  Horv\'{a}th, S., Tak\'{a}\v{c}, M., and Gorbunov, E.
+\newblock Clipping improves {A}dam-norm and {A}da{G}rad-norm when the noise is
+  heavy-tailed.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pp.\  10269--10333. PMLR, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/chezhegov25a.html}.
+
+\bibitem[Dettmers et~al.(2022)Dettmers, Lewis, Shleifer, and
+  Zettlemoyer]{eight}
+Dettmers, T., Lewis, M., Shleifer, S., and Zettlemoyer, L.
+\newblock {8-bit Optimizers via Block-wise Quantization}.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2110.02861}.
+
+\bibitem[Doikov et~al.(2024)Doikov, Stich, and Jaggi]{doikov24a}
+Doikov, N., Stich, S.~U., and Jaggi, M.
+\newblock Spectral preconditioning for gradient methods on graded non-convex
+  functions.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pp.\  11227--11252. PMLR, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/doikov24a.html}.
+
+\bibitem[Dragomir et~al.(2021)Dragomir, Even, and Hendrikx]{dragomir21a}
+Dragomir, R.~A., Even, M., and Hendrikx, H.
+\newblock Fast stochastic bregman gradient methods: Sharp analysis and variance
+  reduction.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pp.\  2815--2825. PMLR, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/dragomir21a.html}.
+
+\bibitem[Hodgkinson \& Mahoney(2021)Hodgkinson and Mahoney]{hodgkinson21a}
+Hodgkinson, L. and Mahoney, M.
+\newblock Multiplicative noise and heavy tails in stochastic optimization.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pp.\  4262--4274. PMLR, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/hodgkinson21a.html}.
+
+\bibitem[Hu et~al.(2018)Hu, Wright, and Lessard]{hu18b}
+Hu, B., Wright, S., and Lessard, L.
+\newblock Dissipativity theory for accelerating stochastic variance reduction:
+  A unified analysis of {SVRG} and {K}atyusha using semidefinite programs.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{Proceedings of Machine Learning Research}, pp.\
+   2038--2047. PMLR, 2018.
+\newblock URL \url{https://proceedings.mlr.press/v80/hu18b.html}.
+
+\bibitem[Jelassi \& Li(2022)Jelassi and Li]{jelassi22a}
+Jelassi, S. and Li, Y.
+\newblock Towards understanding how momentum improves generalization in deep
+  learning.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pp.\  9965--10040. PMLR, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v162/jelassi22a.html}.
+
+\bibitem[Jiang \& Stich(2023)Jiang and Stich]{jiang2023adasps}
+Jiang, X. and Stich, S.~U.
+\newblock Adaptive {SGD} with {Polyak} stepsize and line-search: Robust
+  convergence and variance reduction.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36, pp.\  26396--26424, 2023.
+\newblock URL \url{https://arxiv.org/abs/2308.06058}.
+
+\bibitem[Kingma \& Ba(2015)Kingma and Ba]{adam}
+Kingma, D.~P. and Ba, J.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{International Conference on Learning Representations}, 2015.
+\newblock URL \url{https://arxiv.org/abs/1412.6980}.
+
+\bibitem[Koloskova et~al.(2023)Koloskova, Hendrikx, and Stich]{koloskova23a}
+Koloskova, A., Hendrikx, H., and Stich, S.~U.
+\newblock Revisiting gradient clipping: Stochastic bias and tight convergence
+  guarantees.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, volume 202 of \emph{Proceedings of Machine Learning Research},
+  pp.\  17343--17363. PMLR, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v202/koloskova23a.html}.
+
+\bibitem[Kulunchakov \& Mairal(2019)Kulunchakov and Mairal]{kulunchakov19a}
+Kulunchakov, A. and Mairal, J.
+\newblock Estimate sequences for variance-reduced stochastic composite
+  optimization.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\
+   3541--3550. PMLR, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/kulunchakov19a.html}.
+
+\bibitem[Li et~al.(2020)Li, Wang, and Giannakis]{li20n}
+Li, B., Wang, L., and Giannakis, G.~B.
+\newblock Almost tune-free variance reduction.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119 of \emph{Proceedings of Machine Learning Research},
+  pp.\  5969--5978. PMLR, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/li20n.html}.
+
+\bibitem[Li \& Liu(2022)Li and Liu]{li22q}
+Li, S. and Liu, Y.
+\newblock High probability guarantees for nonconvex stochastic gradient descent
+  with heavy tails.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pp.\  12931--12963. PMLR, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v162/li22q.html}.
+
+\bibitem[Liu(2026)]{liu26f}
+Liu, Z.
+\newblock Can adaptive gradient methods converge under heavy-tailed noise? {A}
+  case study of {A}da{G}rad.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306 of \emph{Proceedings of Machine Learning Research},
+  pp.\  75479--75506. PMLR, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v306/liu26f.html}.
+
+\bibitem[Loizou et~al.(2021)Loizou, Vaswani, Hadj~Laradji, and
+  Lacoste-Julien]{loizou2021}
+Loizou, N., Vaswani, S., Hadj~Laradji, I., and Lacoste-Julien, S.
+\newblock Stochastic {Polyak} step-size for {SGD}: An adaptive learning rate
+  for fast convergence.
+\newblock In \emph{Proceedings of the 24th International Conference on
+  Artificial Intelligence and Statistics}, volume 130 of \emph{Proceedings of
+  Machine Learning Research}, pp.\  1306--1314, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v130/loizou21a.html}.
+
+\bibitem[Loshchilov \& Hutter(2019)Loshchilov and Hutter]{adamw}
+Loshchilov, I. and Hutter, F.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+\newblock URL \url{https://openreview.net/forum?id=Bkg6RiCqY7}.
+
+\bibitem[Luo et~al.(2023)Luo, Ren, Zheng, Jiang, Jiang, and You]{came}
+Luo, Y., Ren, X., Zheng, Z., Jiang, Z., Jiang, X., and You, Y.
+\newblock {CAME: Confidence-guided Adaptive Memory Efficient Optimization}.
+\newblock In \emph{Proceedings of the 61st Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pp.\  4442--4453,
+  2023.
+\newblock URL \url{https://aclanthology.org/2023.acl-long.243/}.
+
+\bibitem[Mai \& Johansson(2020)Mai and Johansson]{mai20b}
+Mai, V. and Johansson, M.
+\newblock Convergence of a stochastic gradient method with momentum for
+  non-smooth non-convex optimization.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119 of \emph{Proceedings of Machine Learning Research},
+  pp.\  6630--6639. PMLR, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/mai20b.html}.
+
+\bibitem[Mai \& Johansson(2021)Mai and Johansson]{mai21a}
+Mai, V.~V. and Johansson, M.
+\newblock Stability and convergence of stochastic gradient clipping: Beyond
+  lipschitz continuity and smoothness.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pp.\  7325--7335. PMLR, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/mai21a.html}.
+
+\bibitem[Mendler-D{\"u}nner \& Lucchi(2020)Mendler-D{\"u}nner and
+  Lucchi]{mendler-dunner20a}
+Mendler-D{\"u}nner, C. and Lucchi, A.
+\newblock Randomized block-diagonal preconditioning for parallel learning.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119 of \emph{Proceedings of Machine Learning Research},
+  pp.\  6841--6851. PMLR, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/mendler-dunner20a.html}.
+
+\bibitem[Naganuma et~al.(2026)Naganuma, Gupta, Briki, Mitliagkas, Rish, Raman,
+  and Shi]{naganuma26a}
+Naganuma, H., Gupta, S., Briki, Y., Mitliagkas, I., Rish, I., Raman, P., and
+  Shi, H.-J.~M.
+\newblock Adaptive batch sizes using non-{E}uclidean gradient noise scales for
+  stochastic sign and spectral descent.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306 of \emph{Proceedings of Machine Learning Research},
+  pp.\  91558--91582. PMLR, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v306/naganuma26a.html}.
+
+\bibitem[Oikonomidis et~al.(2025)Oikonomidis, Quan, Laude, and
+  Patrinos]{oikonomidis25a}
+Oikonomidis, K., Quan, J., Laude, E., and Patrinos, P.
+\newblock Nonlinearly preconditioned gradient methods under generalized
+  smoothness.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pp.\  47132--47154. PMLR, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/oikonomidis25a.html}.
+
+\bibitem[Orvieto et~al.(2022)Orvieto, Lacoste-Julien, and
+  Loizou]{orvieto2022decsps}
+Orvieto, A., Lacoste-Julien, S., and Loizou, N.
+\newblock Dynamics of {SGD} with stochastic {Polyak} stepsizes: Truly adaptive
+  variants and convergence to exact solution.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~35, 2022.
+\newblock URL \url{https://arxiv.org/abs/2205.04583}.
+
+\bibitem[Pan et~al.(2024)Pan, Li, Liu, Sun, Sun, Chen, and Qu]{pan24e}
+Pan, X., Li, X., Liu, J., Sun, T., Sun, K., Chen, L., and Qu, Z.
+\newblock Stability and generalization for stochastic recursive momentum-based
+  algorithms for ({S}trongly-){C}onvex one to $k$-level stochastic
+  optimizations.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pp.\  39201--39275. PMLR, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/pan24e.html}.
+
+\bibitem[Paquette \& Scheinberg(2020)Paquette and Scheinberg]{paquette2020}
+Paquette, C. and Scheinberg, K.
+\newblock A stochastic line search method with expected complexity analysis.
+\newblock \emph{SIAM Journal on Optimization}, 30\penalty0 (1):\penalty0
+  349--376, 2020.
+\newblock \doi{10.1137/18M1216250}.
+\newblock URL \url{https://doi.org/10.1137/18M1216250}.
+
+\bibitem[Penedo et~al.(2024)Penedo, Kydl{\'i}{\v c}ek, Ben~Allal, Lozhkov,
+  Mitchell, Raffel, von Werra, and Wolf]{penedo2024fineweb}
+Penedo, G., Kydl{\'i}{\v c}ek, H., Ben~Allal, L., Lozhkov, A., Mitchell, M.,
+  Raffel, C., von Werra, L., and Wolf, T.
+\newblock The {FineWeb} datasets: Decanting the web for the finest text data at
+  scale.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.17557}.
+
+\bibitem[Ren et~al.(2021)Ren, Rajbhandari, Aminabadi, Ruwase, Yang, Zhang, Li,
+  and He]{ren2021zerooffload}
+Ren, J., Rajbhandari, S., Aminabadi, R.~Y., Ruwase, O., Yang, S., Zhang, M.,
+  Li, D., and He, Y.
+\newblock {ZeRO-Offload}: Democratizing billion-scale model training.
+\newblock In \emph{2021 USENIX Annual Technical Conference}, pp.\  551--564,
+  2021.
+\newblock URL
+  \url{https://www.usenix.org/conference/atc21/presentation/ren-jie}.
+
+\bibitem[Ruckdeschel(2010)]{ruckdeschel2010rls}
+Ruckdeschel, P.
+\newblock Optimally (distributional-)robust kalman filtering.
+\newblock arXiv:1004.3393, 2010.
+\newblock URL \url{https://arxiv.org/abs/1004.3393}.
+
+\bibitem[Sa et~al.(2015)Sa, Re, and Olukotun]{sa15}
+Sa, C.~D., Re, C., and Olukotun, K.
+\newblock Global convergence of stochastic gradient descent for some non-convex
+  matrix problems.
+\newblock In \emph{Proceedings of the 32nd International Conference on Machine
+  Learning}, volume~37 of \emph{Proceedings of Machine Learning Research}, pp.\
+   2332--2341, Lille, France, 2015. PMLR.
+\newblock URL \url{https://proceedings.mlr.press/v37/sa15.html}.
+
+\bibitem[Sclocchi et~al.(2023)Sclocchi, Geiger, and Wyart]{sclocchi23a}
+Sclocchi, A., Geiger, M., and Wyart, M.
+\newblock Dissecting the effects of {SGD} noise in distinct regimes of deep
+  learning.
+\newblock In \emph{Proceedings of the 40th International Conference on Machine
+  Learning}, volume 202 of \emph{Proceedings of Machine Learning Research},
+  pp.\  30381--30405. PMLR, 2023.
+\newblock URL \url{https://proceedings.mlr.press/v202/sclocchi23a.html}.
+
+\bibitem[Shazeer \& Stern(2018)Shazeer and Stern]{shazeer18a}
+Shazeer, N. and Stern, M.
+\newblock Adafactor: Adaptive learning rates with sublinear memory cost.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{Proceedings of Machine Learning Research}, pp.\
+   4596--4604. PMLR, 2018.
+\newblock URL \url{https://proceedings.mlr.press/v80/shazeer18a.html}.
+
+\bibitem[Simsekli et~al.(2019)Simsekli, Sagun, and Gurbuzbalaban]{simsekli19a}
+Simsekli, U., Sagun, L., and Gurbuzbalaban, M.
+\newblock A tail-index analysis of stochastic gradient noise in deep neural
+  networks.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\
+   5827--5837. PMLR, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/simsekli19a.html}.
+
+\bibitem[Smith et~al.(2020)Smith, Elsen, and De]{smith20a}
+Smith, S., Elsen, E., and De, S.
+\newblock On the generalization benefit of noise in stochastic gradient
+  descent.
+\newblock In \emph{Proceedings of the 37th International Conference on Machine
+  Learning}, volume 119 of \emph{Proceedings of Machine Learning Research},
+  pp.\  9058--9067. PMLR, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v119/smith20a.html}.
+
+\bibitem[Song et~al.(2021)Song, Wright, and Diakonikolas]{song21d}
+Song, C., Wright, S.~J., and Diakonikolas, J.
+\newblock Variance reduction via primal-dual accelerated dual averaging for
+  nonsmooth convex finite-sums.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pp.\  9824--9834. PMLR, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/song21d.html}.
+
+\bibitem[Staib et~al.(2019)Staib, Reddi, Kale, Kumar, and Sra]{staib19a}
+Staib, M., Reddi, S., Kale, S., Kumar, S., and Sra, S.
+\newblock Escaping saddle points with adaptive gradient methods.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\
+   5956--5965. PMLR, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/staib19a.html}.
+
+\bibitem[Vaswani et~al.(2019)Vaswani, Mishkin, Laradji, Schmidt, Gidel, and
+  Lacoste-Julien]{vaswani2019}
+Vaswani, S., Mishkin, A., Laradji, I., Schmidt, M., Gidel, G., and
+  Lacoste-Julien, S.
+\newblock Painless stochastic gradient: Interpolation, line-search, and
+  convergence rates.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2019/hash/2557911c1bf75c2b643afb4ecbfc8ec2-Abstract.html}.
+
+\bibitem[Vaswani et~al.(2022)Vaswani, Dubois-Taine, and Babanezhad]{vaswani22a}
+Vaswani, S., Dubois-Taine, B., and Babanezhad, R.
+\newblock Towards noise-adaptive, problem-adaptive ({A}ccelerated) stochastic
+  gradient descent.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{Proceedings of Machine Learning Research},
+  pp.\  22015--22059. PMLR, 2022.
+\newblock URL \url{https://proceedings.mlr.press/v162/vaswani22a.html}.
+
+\bibitem[Vaswani et~al.(2026)Vaswani, Sun, and
+  Babanezhad~Harikandeh]{vaswani26a}
+Vaswani, S., Sun, Y., and Babanezhad~Harikandeh, R.
+\newblock Convergence of steepest descent and {A}dam under non-uniform
+  smoothness.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306 of \emph{Proceedings of Machine Learning Research},
+  pp.\  123538--123595. PMLR, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v306/vaswani26a.html}.
+
+\bibitem[Vyas et~al.(2024)Vyas, Morwani, Zhao, Kaplun, Kakade, and
+  Barak]{vyas24a}
+Vyas, N., Morwani, D., Zhao, R., Kaplun, G., Kakade, S.~M., and Barak, B.
+\newblock Beyond implicit bias: The insignificance of {SGD} noise in online
+  learning.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pp.\  49698--49716. PMLR, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/vyas24a.html}.
+
+\bibitem[Wang et~al.(2026)Wang, Li, Chen, Zeng, Yang, Yu, Ma, and
+  Shen]{wang26dg}
+Wang, G., Li, S., Chen, C., Zeng, J., Yang, J., Yu, D., Ma, Y., and Shen, L.
+\newblock {A}da{GC}: Enhancing {LLM} pretraining stability via adaptive
+  gradient clipping.
+\newblock In \emph{Proceedings of the 43rd International Conference on Machine
+  Learning}, volume 306 of \emph{Proceedings of Machine Learning Research},
+  pp.\  127545--127572. PMLR, 2026.
+\newblock URL \url{https://proceedings.mlr.press/v306/wang26dg.html}.
+
+\bibitem[Wang \& Aitchison(2025)Wang and Aitchison]{wang25b}
+Wang, X. and Aitchison, L.
+\newblock How to set {A}dam{W}'s weight decay as you scale model and dataset
+  size.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pp.\  62222--62250. PMLR, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/wang25b.html}.
+
+\bibitem[Wen et~al.(2020)Wen, Luk, Gazeau, Zhang, Chan, and Ba]{noisegeometry}
+Wen, Y., Luk, K., Gazeau, M., Zhang, G., Chan, H., and Ba, J.
+\newblock An empirical study of stochastic gradient descent with structured
+  covariance noise.
+\newblock In \emph{Proceedings of the 23rd International Conference on
+  Artificial Intelligence and Statistics}, volume 108, pp.\  3621--3631, 2020.
+\newblock URL \url{https://proceedings.mlr.press/v108/wen20a.html}.
+
+\bibitem[West(1979)]{west}
+West, D. H.~D.
+\newblock {Updating Mean and Variance Estimates: An Improved Method}.
+\newblock \emph{Communications of the ACM}, 22:\penalty0 532--535, 1979.
+\newblock \doi{10.1145/359146.359153}.
+\newblock URL \url{https://doi.org/10.1145/359146.359153}.
+
+\bibitem[Xie \& Li(2024)Xie and Li]{xie24e}
+Xie, S. and Li, Z.
+\newblock Implicit bias of {A}dam{W}: $\ell_\infty$-norm constrained
+  optimization.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pp.\  54488--54510. PMLR, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/xie24e.html}.
+
+\bibitem[Xie et~al.(2021)Xie, Yuan, Zhu, and Sugiyama]{xie21h}
+Xie, Z., Yuan, L., Zhu, Z., and Sugiyama, M.
+\newblock Positive-negative momentum: Manipulating stochastic gradient noise to
+  improve generalization.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{Proceedings of Machine Learning Research},
+  pp.\  11448--11458. PMLR, 2021.
+\newblock URL \url{https://proceedings.mlr.press/v139/xie21h.html}.
+
+\bibitem[Yu \& Jin(2019)Yu and Jin]{yu19c}
+Yu, H. and Jin, R.
+\newblock On the computation and communication complexity of parallel {SGD}
+  with dynamic batch sizes for stochastic non-convex optimization.
+\newblock In \emph{Proceedings of the 36th International Conference on Machine
+  Learning}, volume~97 of \emph{Proceedings of Machine Learning Research}, pp.\
+   7174--7183. PMLR, 2019.
+\newblock URL \url{https://proceedings.mlr.press/v97/yu19c.html}.
+
+\bibitem[Zhang et~al.(2025)Zhang, Chen, Li, Ding, Wu, Kingma, Ye, Luo, and
+  Sun]{adamini}
+Zhang, Y., Chen, C., Li, Z., Ding, T., Wu, C., Kingma, D.~P., Ye, Y., Luo,
+  Z.-Q., and Sun, R.
+\newblock {Adam-mini: Use Fewer Learning Rates To Gain More}.
+\newblock In \emph{International Conference on Learning Representations}, pp.\
+  28033--28063, 2025.
+\newblock URL
+  \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/45ae878717399e6f62d57c65f052cd46-Abstract-Conference.html}.
+
+\bibitem[Zhou et~al.(2018)Zhou, Shang, and Cheng]{zhou18c}
+Zhou, K., Shang, F., and Cheng, J.
+\newblock A simple stochastic variance reduced algorithm with fast convergence
+  rates.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{Proceedings of Machine Learning Research}, pp.\
+   5980--5989. PMLR, 2018.
+\newblock URL \url{https://proceedings.mlr.press/v80/zhou18c.html}.
+
+\bibitem[Zhuang et~al.(2020)Zhuang, Tang, Ding, Tatikonda, Dvornek,
+  Papademetris, and Duncan]{adabelief}
+Zhuang, J., Tang, T., Ding, Y., Tatikonda, S.~C., Dvornek, N., Papademetris,
+  X., and Duncan, J.
+\newblock {AdaBelief Optimizer: Adapting Stepsizes by the Belief in Observed
+  Gradients}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, pp.\
+  18795--18806, 2020.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper_files/paper/2020/hash/d9d4f495e875a2e075a1a4a6e1b9770f-Abstract.html}.
+
+\end{thebibliography}

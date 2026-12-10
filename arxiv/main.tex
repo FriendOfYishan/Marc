@@ -1,0 +1,31 @@
+% Compile from this directory with XeLaTeX, BibTeX, XeLaTeX, XeLaTeX.
+\input{preamble}
+\makeatletter
+\renewcommand{\Notice@String}{Preprint.}
+\newcommand{\resultrows}[1]{\@@input #1 }
+\makeatother
+\begin{document}
+\twocolumn[
+\icmltitle{Marc: Compressing Residuals While Preserving Weighted Residual Energy}
+\begin{icmlauthorlist}\icmlauthor{Anonymous Authors}{anon}\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlkeywords{Adaptive optimization, optimizer memory, residual compression}
+\vskip 0.2in
+]
+\begin{abstract}
+AdamW stores first and second moments for every parameter. Approximating the second moment reduces this overhead at the cost of some coordinatewise scale information. With equal decays, we show that the second moment decomposes exactly into squared momentum and accumulated squared prediction errors. We further show that a weighted sum of residual energy is determined by its row and column means if and only if the weights are additive across the two axes. These results lead to Marc (\textbf{M}arginally \textbf{a}dditive \textbf{r}esidual \textbf{c}orrection). Marc retains dense momentum, compresses prediction errors, and applies a gain whose square is additive, so the weighted historical residual energy can be computed exactly before clipping. An $m\times n$ matrix requires $mn+m+n$ state entries. On Pythia-1B continued pretraining, Marc reduces peak allocated memory from 17.10 to 13.34 GiB and finishes within 0.0004 validation NLL of fused AdamW across two seeds. In 550M pretraining from scratch, Marc uses nearly half the optimizer state and finishes 0.0152 NLL behind AdamW on a 1B-token run. Experiments at 105M and on CIFAR-100 characterize the quality trade-offs across settings.
+\end{abstract}
+\input{introduction}
+\input{related}
+\input{method}
+\input{convergence}
+\input{experiments}
+\section{Conclusion}
+Marc retains the squared momentum and compresses the residual contribution to scale. Its additive squared gain preserves the weighted historical residual energy in exact arithmetic. Pythia-1B continued pretraining achieves near-AdamW loss at half the optimizer state. The scratch runs show a larger terminal loss gap, and 8-bit AdamW uses less memory at comparable quality on Pythia. The convergence bound requires controlled gradient error, and the experiments cover finite training budgets.
+\bibliographystyle{icml2025}
+\bibliography{references}
+\clearpage\onecolumn\appendix
+\input{proofs}
+\input{experiment-appendix}
+\end{document}
+

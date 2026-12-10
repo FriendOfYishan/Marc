@@ -1,0 +1,52 @@
+\section{Additional Experimental Details}\label{app:experiments}
+\subsection{Language training}
+The continued-pretraining trials use Pythia-1B with 1,011,781,632 parameters, context length 512, 8,192 targets per update, and 5,099 updates. The data are a FineWeb-Edu document split retokenized with the Pythia tokenizer. Full validation and test sets contain 3,488,785 and 3,266,011 predicted targets. The Pythia queue screens three learning rates on seed 7 and advances the better candidates to a longer development run. The confirmed settings $(\mathrm{LR},\mathrm{WD})$ are $(10^{-5},0.02)$ for AdamW, Marc and 8-bit AdamW, and $(2.5\times10^{-6},0.06)$ for Lion. The Pythia experiments use BF16 computations and FP32 parameters. Gradient norm clipping at one precedes optimizer updates. The 262,144-target curves and full-validation end points use different evaluation sizes. Table~\ref{tab:cpt-seeds} gives the full end-point evaluations.
+
+\begin{table}[!ht]
+\centering
+\caption{Pythia-1B end points by seed.}\label{tab:cpt-seeds}
+\begin{tabular}{lrrrrr}\toprule
+Method & Seed & Val NLL & Test NLL & State B/param & Elapsed min\\\midrule
+\resultrows{results-cpt-seeds.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.85\linewidth]{pythia-dense-replay.pdf}
+\caption{Paired seed-44 Pythia-1B replay on a single RTX 3090. Both curves use the 262,144-target validation slice at the shared recorded steps.}
+\label{fig:pythia-replay}
+\end{figure}
+
+The 105M comparison uses 36,621 updates (299,999,232 tokens), 3,764,560 validation targets, and the three seeds 22, 33, and 44. The earlier seed-44 run screened three learning rates per method at about 20M tokens on seed 7. The extended queue uses two-stage screening on seed 7 and reuses compatible seed-44 runs. For seed 44, peak memory is 6.336 GiB for AdamW and 5.945 GiB for Marc. Across all three seeds, average test NLL is 3.4748, 3.4969, 3.4856, 3.4962, 3.6057, 3.4945, and 3.4786 for AdamW, Marc, Lion, Adam-mini, CAME, 8-bit AdamW, and Adafactor, respectively. Relative to AdamW, Marc's three validation NLL differences are $+0.02521$, $+0.02181$, and $+0.01819$.
+
+The 550M model has 27 layers, width 1280, 16 attention heads, a fourfold feed-forward expansion, and a shared embedding and output matrix. Table~\ref{tab:550m} reports seed 22 at the common checkpoint of 297,795,584 targets and final results for runs with 999,997,440 targets. All runs use zero weight decay. Muon applies matrix updates to hidden weights and uses auxiliary AdamW for the remaining parameters. Its state and peak allocation are computed through the last archived observation. The logged evaluation cadence is denser for Marc and AdamW, so the timing comparison in Section~\ref{sec:experiments} uses pure training time.
+
+\begin{table}[!ht]
+\centering
+\caption{550M FineWeb-Edu pretraining on one RTX 3090, seed 22. The Muon learning rate is the base value before shape scaling.}\label{tab:550m}
+\begin{tabular}{lrrrrrr}\toprule
+Method & Peak LR & Val at 297.8M & Final val & Final test & State B/param & Peak GiB\\\midrule
+\resultrows{results-550m.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Vision recipe}
+We train ViT-S/4 with 12 blocks, width 384, and six attention heads on CIFAR-100 for 150 epochs at batch size 512. The fixed split contains 45,000 training and 5,000 validation images. Test accuracy uses 10,000 images. The augmentation uses RandAugment, Mixup, and CutMix, with label smoothing 0.1 and drop path 0.1. After a 15-epoch warmup, the learning-rate schedule decays to one percent of the peak. AdamW and Marc-default use peak LR $10^{-3}$ and WD $0.05$. Lion uses peak LR $3\times10^{-4}$ and WD $0.3$, and Marc-aligned uses peak LR $10^{-3}$ and WD $0.09$. The last two settings match the peak LR--WD product rather than both hyperparameters individually.
+
+\begin{table}[!ht]
+\centering
+\caption{ViT-S/4 test top-1 accuracy (\%) by seed.}\label{tab:vit-seeds}
+\begin{tabular}{lrrr}\toprule
+Method & 22 & 33 & 44\\\midrule
+\resultrows{results-vit-seeds.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mechanism and implementation measurements}
+The late 105M diagnostic forks seed 44 at step 36,621 for 1,024 further steps at learning rate $3\times10^{-5}$. The diagnostic accumulates dense statistics from the start of the fork and evaluates their ratios at fork steps 64 and 512. It uses $\|X-V\|_F/\|V\|_F$ for both the dense proxy and the proxy with a factored residual after bias correction. The checkerboard illustration is generated in double precision from $B^2=\left(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right)$ and $N=\mathbf 1+uD$. The additive gain uses the shared row, column and global means of $B^2+N$, and the coordinatewise gain uses $1/(B^2+\mathcal C(N))$. The absolute scale stabilizer is negligible for these values. The component ablations use a 30M WikiText-2 Transformer, 503 steps, seed 11, 22, and 33, peak learning rate $10^{-3}$, and zero weight decay. The full reference method has mean endpoint validation loss 5.4718.
+
+The short kernel measurements use the same 30M task and seed 22 with PyTorch 2.8.0 and Triton 3.4.0. The CPT timings compare the implementations used in the actual runs. The single-pass Marc implementation reduces dense memory traffic by collecting partial row and column sums during writeback, then reduces the partial sums and updates derived caches. The theoretical count $mn+m+n$ excludes those caches, while reported persistent bytes include them. The reference comparison measures numerical agreement on a common sequence of gradients.
