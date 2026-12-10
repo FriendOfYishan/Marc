@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marc-optim"
+version = "0.1.0"
+description = "Marc: Compressing Residuals While Preserving Weighted Residual Energy"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Kai Hu", email = "2025110321@stu.bisu.edu.cn"},
+    {name = "Syed Sadaqat Ali Shah", email = "shah@bisu.edu.cn"},
+    {name = "Hua Huang", email = "S251101018@std.cqupt.edu.cn"},
+]
+dependencies = [
+    "torch>=2.3",
+]
+
+[project.optional-dependencies]
+triton = ["triton>=3.0"]
+
+[tool.setuptools.packages.find]
+include = ["marc*"]
