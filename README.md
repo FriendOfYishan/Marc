@@ -45,10 +45,12 @@ Official implementation of **Marc** (**M**arginally **a**dditive **r**esidual **
 
 ![550M Results](assets/fig4_550m_tripanel.png)
 
-### 3. 225M WSD (3 Seeds), Vision Transformers & Cross-Optimizer Extensions
+### 3. 225M WSD (3 Seeds), ViT-S/16 Tiny-ImageNet-200 (3 Seeds) & Cross-Optimizer Extensions
 - **225M GPT + WSD (3 seeds, 150M tokens)**: Marc (`37.09 ± 0.11` PPL) outperforms AdamW (`37.91 ± 0.28`), Adafactor (`38.31`), AdamW 8-bit (`38.40`), and Adam-mini (`41.40 ± 2.71`).
-- **ViT-S/16 Tiny-ImageNet-200 (`224×224`, 150 epochs)**: Marc-aligned (`52.72%` Top-1) beats AdamW (`47.01%`) by **+5.71 pp** at half the optimizer state.
+- **ViT-S/16 Tiny-ImageNet-200 (`224×224`, 150 epochs, 3 seeds)**: Marc-aligned (`52.83 ± 0.84%` Top-1, `76.72 ± 0.82%` Top-5) outperforms both AdamW (`47.96 ± 0.85%`, **+4.87 pp**) and Lion (`47.86 ± 7.21%`, **+4.97 pp**, which suffers mid-training collapse on seeds 33 & 44) at half the optimizer state of AdamW (`4.05` vs. `8.00 B/param`), behind 2D-orthogonalized Muon (`61.96 ± 0.12%`).
 - **Cross-Optimizer Transferability**: Integrating Marc's residual compression + clipped innovation improves **Adam-mini** (`-0.12 / -0.35 / -1.18` NLL across `1× / 2× / 4×` LR), **Adafactor** (`-0.20 / -0.21 / -0.31` NLL), and **Muon** (`-16.9%` state & `-0.77 GiB` VRAM on Pythia-1B).
+
+![ViT-S/16 Tiny-ImageNet-200 3-Seed Results](assets/figA2_vit_s16_tiny_imagenet.png)
 
 ![Cross-Optimizer Extensions](assets/figA4_extensions_3way.png)
 
