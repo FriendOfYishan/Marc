@@ -1,6 +1,6 @@
 # Marc: Preserving Adaptive Updates with Limited Optimizer State
 
-**Kai Hu · Syed Sadaqat Ali Shah · Hua Huang**
+**Kai Hu**
 
 [Author preprint](arxiv/Marc-arxiv.pdf) · [LaTeX source](arxiv/Marc-arxiv-source.zip) · [Implementation](marc/) · [Measurements and figures](reproduce/)
 
