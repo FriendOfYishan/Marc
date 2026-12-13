@@ -1,0 +1,115 @@
+\section{Normalized Gain Families and the Marc Update}\label{sec:design}
+
+\subsection{Budget-Preserving Gain Families}
+For any partition $\mathcal G$ of the parameter coordinates, let $x_i$ be the mean of $X$ in coordinate $i$'s group (computable from $B$ and group means of $N$). For exponent $p>0$, define
+\begin{equation}\label{eq:partition}
+ T_{\mathcal G,p}(X)_i=\frac{x_i^{-p}}{\av_j x_j^{1-p}} ,
+\end{equation}
+where the denominator averages over coordinates so larger groups receive proportional weight. Given $0\le\alpha\le 1$ and convex weights $w_\ell\ge 0$ ($\sum_{\ell=1}^k w_\ell=1$) over $k$ partitions $\{\mathcal G_\ell\}$, form
+\begin{equation}\label{eq:family}
+ A=\frac{\alpha}{\bar X}\one+
+ (1-\alpha)\sum_{\ell=1}^k w_\ell T_{\mathcal G_\ell,p}(X).
+\end{equation}
+Since $\av(Xx^{-p})=\av(x^{1-p})$ within each group, every member satisfies
+\begin{equation}\label{eq:unit}
+ A>0,\qquad A\in\operatorname{range}(L^\top),
+ \qquad \avgip{A}{X}=1
+\end{equation}
+at arbitrary positive scales. Appendix~\ref{app:general} extends this construction to overlapping averages from $LN$, and Table~\ref{tab:family} lists representative rules.
+
+\paragraph{Group-energy justification for $p=1$.}
+On a single partition where group $j$ has size fraction $\pi_j$, mean scale $x_j$, and squared gain $g_j\ge 0$, solving $\min_{g_j\ge 0}\max_j g_jx_j$ subject to $\sum_j\pi_j g_j x_j=1$ forces $g_j x_j=1$ for all $j$, uniquely selecting the reciprocal ($p=1$) without an extra normalizing reduction. Setting $k=1$, $p=1$, and $\alpha=1/2$ yields the blockwise rule used in our Marc--Adam-mini experiments.
+
+\begin{table}[t]
+\centering
+\caption{Instances of the normalized gain family~\eqref{eq:family}. Counts include only residual statistics. The global mean is recovered from any full partition. The last three rows are evaluated in Table~\ref{tab:paired}.}
+\label{tab:family}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+Rule & Grouping & Stored & $(p,\alpha)$\\
+\midrule
+Global & One group & $1$ & $(1,1)$\\
+Marc--Adam-mini & $k_b$ blocks & $k_b$ & $(1,1/2)$\\
+\textbf{Marc} & Rows, columns & $m+n$ & $(1,1/2)$\\
+Axes only & Rows, columns & $m+n$ & $(1,0)$\\
+Inverse square & Rows, columns & $m+n$ & $(2,0)$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{The Marc matrix rule.}
+Choosing equally weighted row and column partitions ($w_1=w_2=1/2$) with $p=1$ and combining with~\eqref{eq:history} recovers Marc. Setting $a_i=\row_i(B^2+N)$, $b_j=\col_j(B^2+N)$, and $v_0=\av(B^2+N)$, Eq.~\eqref{eq:family} becomes
+\begin{equation}\label{eq:gain}
+ K_{ij}^2=\frac{\alpha}{v_0+e}+\frac{1-\alpha}{2}
+ \left(\frac1{a_i+e}+\frac1{b_j+e}\right),
+\end{equation}
+with default $\alpha=1/2$, supplying a positive floor even on large-scale rows or columns. Throughout, \emph{Marc} denotes this reciprocal matrix rule.
+
+\subsection{Local Minimax Attainability and Optimal Response}
+Decompose an $m\times n$ matrix orthogonally into global mean, centered row/column effects, and residual interactions via orthogonal projections $P_0, P_A, P_I$, where $(P_A X)_{ij}=\row_i X+\col_j X-2\bar X$. Because row and column means share the grand mean, $P_0$ and $P_A$ span an observable subspace of dimension $r=m+n-1$. Under the structured covariance model
+\begin{equation}\label{eq:axes}
+ \Sigma=\gamma_0P_0+\gamma_AP_A+\gamma_IP_I,\quad
+ \gamma_0\ge\gamma_A\ge\gamma_I>0 ,
+\end{equation}
+row and column means span a leading $r$-dimensional eigenspace for $m,n\ge 2$.
+
+\begin{theorem}[Leading-order response of the matrix family]\label{thm:response}
+Apply Eq.~\eqref{eq:family} with equally weighted row and column partitions under Theorem~\ref{thm:update-limit} and Eq.~\eqref{eq:axes}, with $s_p=(1-\alpha)p/2$. The worst-case error in~\eqref{eq:error} equals
+\begin{equation}\label{eq:bestresponse}
+ \frac{\omega^2c\delta^2}{4t_0^2}
+ \max\{\gamma_I,(1-s_p)^2\gamma_A\}+O(\delta^3),
+\end{equation}
+attaining the minimax leading term if and only if $|1-s_p|\le\sqrt{\gamma_I/\gamma_A}$.
+\end{theorem}
+
+Here $\gamma_I$ reflects unobservable interactions, while $(1-s_p)^2\gamma_A$ reflects attenuation or over-amplification along observable axes. Default Marc ($s_p=1/4$) retains one quarter of the dense first-order axis response and attains the limit in~\eqref{eq:axes} whenever $\gamma_I/\gamma_A\ge 9/16$. Note that $\gamma_I/\gamma_A$ characterizes the uncertainty ellipsoid rather than a single batch's energy ratio.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.96\columnwidth]{figures/local-response.pdf}
+\caption{Analytic leading-order coefficients from Eq.~\eqref{eq:bestresponse} (curves) and finite-difference checks on $4\times 5$ synthetic matrices (markers) with $\gamma_A=1$. All three coefficients coincide for $\gamma_I/\gamma_A\ge9/16$.}
+\label{fig:response}
+\end{figure}
+
+\paragraph{Locally optimal inverse-square response.}
+Setting $s_p=1$ removes the axis penalty for every admissible ratio. Choosing $p=2,\alpha=0$ with $u_i=a_i+e$ and $v_j=b_j+e$ yields
+\begin{equation}\label{eq:square}
+ A^{(2)}_{ij}=\frac12\left(
+ \frac{u_i^{-2}}{\av_k u_k^{-1}}+
+ \frac{v_j^{-2}}{\av_\ell v_\ell^{-1}}\right).
+\end{equation}
+This rule needs only two extra scalar reductions and no additional recurrent state, but its optimality is strictly local: a single small-scale row can cause its error to exceed Marc's (Appendix~\ref{app:family-proof}). To separate the exponent $p$ from global mixing $\alpha$, we also evaluate the axes-only reciprocal ($p=1,\alpha=0$, $s_p=1/2$).
+
+\subsection{Variance Bounds, Direction Envelope, and Implementation}
+\begin{corollary}[Historical energy budget]\label{cor:energy}
+Let $H_B=\avgip{A}{B^2}$. Every gain in Eq.~\eqref{eq:family} satisfies $H_N+H_B=1-e\bar A\le 1$, so $\omega_t^2 H_N\le\omega_t^2(1-H_B)$.
+\end{corollary}
+
+\begin{assumption}[Fresh-sample variation]\label{as:variance}
+Given $\F_{t-1}$, each coordinate of $G_t$ has finite conditional variance $\nu_{t,ij}$.
+\end{assumption}
+\begin{lemma}[Conditional innovation variance]\label{lem:var}
+Under Assumption~\ref{as:variance}, $\Var(P_{ij}\mid\F_{t-1})=0$ and
+\[
+ \Var(U_{t,ij}\mid\F_{t-1})
+ \le\min\{\omega_t^2 A_{ij}\nu_{t,ij},\tau^2\}.
+\]
+\end{lemma}
+If $\row\nu_t\le c_v R$ and $\col\nu_t\le c_v C$ entrywise, the nonnegative additive form of~\eqref{eq:gain} yields
+\begin{equation}\label{eq:cal}
+ \av_{ij}\Var(U_{t,ij}\mid\F_{t-1})
+ \le c_v\omega_t^2 H_N\le c_v\omega_t^2(1-H_B),
+\end{equation}
+though historical normalization alone does not enforce these future-variance bounds.
+
+\begin{corollary}[Coordinatewise direction envelope]\label{cor:bound}
+Before weight decay, $\norm{U_1}_\infty\le 1$ and $\norm{U_t}_\infty\le 1+\tau$ for $t\ge 2$.
+\end{corollary}
+
+\input{history-figure}
+\input{algorithm-marc}
+Algorithm~\ref{alg:marc} uses defaults $\beta=0.9$, $\rho=0.999$, $\alpha=0.5$, $\tau=2$, and $e=10^{-16}$. Each FP32 matrix requires $4(mn+m+n)$ recurrent bytes versus $8mn$ for AdamW, while 1D vectors keep dense residuals. A single-pass Triton kernel updates weights and momentum while accumulating the row and column sums for the next step (Appendix~\ref{app:impl}).
+
+\paragraph{Minimal continuous state dimension.}
+Because row and column means share one scalar, exact reproduction of the clipped Marc direction for all real histories ($0<\beta,\rho<1$, $0\le\alpha<1$) requires at least $mn+m+n-1$ continuously encoded real variables (Appendix~\ref{app:exact-state}). Our implementation keeps one redundant scalar for symmetric reductions. This exact-reproduction count is distinct from Theorem~\ref{thm:update-limit}, which allows arbitrary encoders and nonzero error.

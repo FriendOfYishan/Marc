@@ -1,4 +1,16 @@
-## README
-⚠️This project stores the paper written temporately by GPT,Not the eventual version!!!
+# Marc: Preserving Adaptive Updates with Limited Optimizer State
 
-We're about to publish it on arxiv soon
+Kai Hu, Syed Sadaqat Ali Shah, and Hua Huang
+
+[Author preprint](Marc-arxiv.pdf) · [LaTeX source bundle](Marc-arxiv-source.zip) · [Optimizer](../marc/) · [Experimental results](../reproduce/)
+
+Unpack the source bundle and run these commands in the directory containing `main.tex`.
+
+~~~sh
+xelatex main.tex
+bibtex main
+xelatex main.tex
+xelatex main.tex
+~~~
+
+The bundle includes vector figures and the compiled bibliography.

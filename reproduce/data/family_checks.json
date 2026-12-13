@@ -1,0 +1,262 @@
+{
+  "step": 1e-05,
+  "max_abs_error": 2.0204504735943374e-10,
+  "coefficients": [
+    {
+      "ratio": 0.1,
+      "name": "global",
+      "predicted": 1.0,
+      "observed": 1.0000000000239302,
+      "absolute_error": 2.3930191161980474e-11
+    },
+    {
+      "ratio": 0.1,
+      "name": "Marc",
+      "predicted": 0.5625,
+      "observed": 0.5625000001072902,
+      "absolute_error": 1.0729017674293573e-10
+    },
+    {
+      "ratio": 0.1,
+      "name": "axes",
+      "predicted": 0.25,
+      "observed": 0.250000000054052,
+      "absolute_error": 5.4051985109992984e-11
+    },
+    {
+      "ratio": 0.1,
+      "name": "square",
+      "predicted": 0.1,
+      "observed": 0.10000000000144012,
+      "absolute_error": 1.440111918604714e-12
+    },
+    {
+      "ratio": 0.25,
+      "name": "global",
+      "predicted": 1.0,
+      "observed": 1.0000000000131015,
+      "absolute_error": 1.3101519868996547e-11
+    },
+    {
+      "ratio": 0.25,
+      "name": "Marc",
+      "predicted": 0.5625,
+      "observed": 0.5624999999516032,
+      "absolute_error": 4.8396842089459824e-11
+    },
+    {
+      "ratio": 0.25,
+      "name": "axes",
+      "predicted": 0.25,
+      "observed": 0.2500000000032758,
+      "absolute_error": 3.275824056458987e-12
+    },
+    {
+      "ratio": 0.25,
+      "name": "square",
+      "predicted": 0.25,
+      "observed": 0.2500000000254802,
+      "absolute_error": 2.5480173526659655e-11
+    },
+    {
+      "ratio": 0.5,
+      "name": "global",
+      "predicted": 1.0,
+      "observed": 1.0000000001027813,
+      "absolute_error": 1.0278133899532804e-10
+    },
+    {
+      "ratio": 0.5,
+      "name": "Marc",
+      "predicted": 0.5625,
+      "observed": 0.5625000001072903,
+      "absolute_error": 1.0729028776523819e-10
+    },
+    {
+      "ratio": 0.5,
+      "name": "axes",
+      "predicted": 0.5,
+      "observed": 0.5000000000695892,
+      "absolute_error": 6.958922327271466e-11
+    },
+    {
+      "ratio": 0.5,
+      "name": "square",
+      "predicted": 0.5,
+      "observed": 0.500000000071318,
+      "absolute_error": 7.131795154435849e-11
+    },
+    {
+      "ratio": 0.5625,
+      "name": "global",
+      "predicted": 1.0,
+      "observed": 1.000000000202045,
+      "absolute_error": 2.0204504735943374e-10
+    },
+    {
+      "ratio": 0.5625,
+      "name": "Marc",
+      "predicted": 0.5625,
+      "observed": 0.5625000000952148,
+      "absolute_error": 9.521483601560021e-11
+    },
+    {
+      "ratio": 0.5625,
+      "name": "axes",
+      "predicted": 0.5625,
+      "observed": 0.5624999999740637,
+      "absolute_error": 2.593625314517567e-11
+    },
+    {
+      "ratio": 0.5625,
+      "name": "square",
+      "predicted": 0.5625,
+      "observed": 0.5625000000073701,
+      "absolute_error": 7.370104526671639e-12
+    },
+    {
+      "ratio": 0.8,
+      "name": "global",
+      "predicted": 1.0,
+      "observed": 1.000000000001612,
+      "absolute_error": 1.6120438317557273e-12
+    },
+    {
+      "ratio": 0.8,
+      "name": "Marc",
+      "predicted": 0.8,
+      "observed": 0.8000000000408091,
+      "absolute_error": 4.080902282765919e-11
+    },
+    {
+      "ratio": 0.8,
+      "name": "axes",
+      "predicted": 0.8,
+      "observed": 0.8000000000358422,
+      "absolute_error": 3.5842107060091166e-11
+    },
+    {
+      "ratio": 0.8,
+      "name": "square",
+      "predicted": 0.8,
+      "observed": 0.8000000001069618,
+      "absolute_error": 1.0696177277225161e-10
+    },
+    {
+      "ratio": 1.0,
+      "name": "global",
+      "predicted": 1.0,
+      "observed": 1.0000000000353073,
+      "absolute_error": 3.530731262912923e-11
+    },
+    {
+      "ratio": 1.0,
+      "name": "Marc",
+      "predicted": 1.0,
+      "observed": 1.0000000001019211,
+      "absolute_error": 1.0192113819584847e-10
+    },
+    {
+      "ratio": 1.0,
+      "name": "axes",
+      "predicted": 1.0,
+      "observed": 1.0000000000575113,
+      "absolute_error": 5.751132903242251e-11
+    },
+    {
+      "ratio": 1.0,
+      "name": "square",
+      "predicted": 1.0,
+      "observed": 1.0000000000575118,
+      "absolute_error": 5.751177312163236e-11
+    }
+  ],
+  "small_row_example": {
+    "global": 0.1396027724404185,
+    "Marc": 0.044461369571455946,
+    "axes": 0.01582762108804171,
+    "square": 0.11585816182109349
+  },
+  "archive_checks": {
+    "trace": [
+      {
+        "embedding_clip_percent": 0.0444379955297336,
+        "embedding_variance_drop_percent": 62.00684975602855,
+        "tokens": 10002432,
+        "wins": 6,
+        "max_budget": 1.4646707313659135e-07,
+        "mean_relative_residual": 0.2183522880077362,
+        "mean_relative_total": 0.23180932675798735
+      },
+      {
+        "embedding_clip_percent": 0.026122480630874634,
+        "embedding_variance_drop_percent": 21.55532371544475,
+        "tokens": 80003072,
+        "wins": 6,
+        "max_budget": 1.106769857983636e-07,
+        "mean_relative_residual": 0.28440618018309277,
+        "mean_relative_total": 0.2974563091993332
+      },
+      {
+        "embedding_clip_percent": 0.026325506041757762,
+        "embedding_variance_drop_percent": 20.38420410382813,
+        "tokens": 150003712,
+        "wins": 6,
+        "max_budget": 1.1192719995278821e-07,
+        "mean_relative_residual": 0.2819840225080649,
+        "mean_relative_total": 0.30000043908754986
+      },
+      {
+        "embedding_clip_percent": 0.0249387085204944,
+        "embedding_variance_drop_percent": 14.935423069030273,
+        "tokens": 299999232,
+        "wins": 6,
+        "max_budget": 1.1151132639497519e-07,
+        "mean_relative_residual": 0.3023647988835971,
+        "mean_relative_total": 0.3245229957004388
+      }
+    ],
+    "block_runs": {
+      "Adam-mini_1": {
+        "nll": 4.563840284943581,
+        "ppl": 95.95125335408913,
+        "state": 4.0041037742459915
+      },
+      "MARC-Adam-mini-A_1": {
+        "nll": 4.673322781920433,
+        "ppl": 107.05286543336074,
+        "state": 4.0041037742459915
+      },
+      "MARC-Adam-mini_1": {
+        "nll": 4.447432950139046,
+        "ppl": 85.4074172561094,
+        "state": 4.0041037742459915
+      },
+      "Adam-mini_2": {
+        "nll": 4.959268718957901,
+        "ppl": 142.48955787561843,
+        "state": 4.0041037742459915
+      },
+      "MARC-Adam-mini_2": {
+        "nll": 4.605128392577171,
+        "ppl": 99.99582074624124,
+        "state": 4.0041037742459915
+      },
+      "Adam-mini_4": {
+        "nll": 6.262415260076523,
+        "ppl": 524.4841772486393,
+        "state": 4.0041037742459915
+      },
+      "MARC-Adam-mini-A_4": {
+        "nll": 6.237421095371246,
+        "ppl": 511.5376017365821,
+        "state": 4.0041037742459915
+      },
+      "MARC-Adam-mini_4": {
+        "nll": 5.086023449897766,
+        "ppl": 161.74539286219928,
+        "state": 4.0041037742459915
+      }
+    }
+  }
+}

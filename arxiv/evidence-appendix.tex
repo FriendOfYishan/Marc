@@ -1,0 +1,82 @@
+\subsection{Fixed-history tests of the three design choices}\label{app:fixed}
+\paragraph{Protocol.}
+We instrument two new trajectories of the PyTorch reference at seed 22. Only Marc updates the weights. The 105M model takes 36,621 steps with cosine decay and the 225M model takes 18,310 steps with WSD. Both use 8,192 targets per step, a peak rate of $3\times10^{-4}$ and zero weight decay. For each of the six matrices in Appendix~\ref{app:trace}, an observer accumulates the full $S_t$ in Eq.~\eqref{eq:latent}. The observer is excluded from all deployment measurements. These trajectories provide paired counterfactuals at a fixed history and do not enter the training seed counts.
+
+At each checkpoint we hold weights and optimizer state fixed and recompute gradients on 64 batches of 8,192 targets. We sample 64 distinct windows from 4,096 candidates starting at token offset 520M, disjoint from the training prefixes, and reuse these batches at every checkpoint. We clip each full-model gradient to unit norm before extracting its six matrices. The extra $524{,}288$ gradient targets per checkpoint induce no parameter update. The 72 matrix--checkpoint observations are correlated. All reported averages over them are descriptive.
+
+\paragraph{1. Reconstruction and the full update.}
+For checkpoint $t$, use the state after step $t$ to evaluate the correction at $t+1$. The dense reference uses $P_*=B/\sqrt X$ and $Z_*=Z_{1/X}$, with $X=B^2+N+e$. For a candidate $V$ and its target $V_*$ on the same batches, define
+\[
+ \widehat R(V)=
+ \frac{\sum_{b=1}^{64}\anorm{V_b-V_{*,b}}^2}
+      {\sum_{b=1}^{64}\anorm{V_{*,b}}^2}.
+\]
+We evaluate $V=Z_A$ or $V=P+Z_A$ and average the resulting ratios with equal weight per matrix and checkpoint. The innovation numerator divided by 64 estimates Eq.~\eqref{eq:error}. Its unnormalized mean is $0.00244$ for Marc and $0.00405$ for the shuffled control. The comparator for the history uses $B/\sqrt{\max\{B^2,\recon(B^2+N)\}+e}$ with the same Marc gain.
+
+\begin{table}[!ht]
+\centering
+\caption{Dense observer measurements by checkpoint. Each row averages six matrices. Scale columns give relative Frobenius error before the coordinate floor. Full columns compare $\widehat R(P+Z_A)$ at fixed Marc gain. The remaining columns give $\widehat R(Z_A)$ with innovation clipping. Tokens are rounded to millions.}
+\label{tab:extended-traces}
+\small\setlength{\tabcolsep}{3.3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr rrrr rrrrr@{}}
+\toprule
+&&&\multicolumn{2}{c}{Scale}&\multicolumn{2}{c}{Full update}&\multicolumn{5}{c}{Innovation}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-12}
+GPT & Tok. & Step & Total & Resid. & Total & Resid. & Global & Marc & Axes & $A^{(2)}$ & Pointwise\\
+\midrule
+\insertrows{trace-rows}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The average MSE of the history term alone drops from $0.001276$ to $0.000694$ ($45.6\%$). For the full update, the mean relative MSE falls from $0.07398$ to $0.06352$ at 105M and from $0.09361$ to $0.07812$ at 225M. The sole reversal in scale reconstruction occurs for the 225M embedding at 40M tokens. The relative Frobenius error increases from $0.44068$ to $0.44320$, yet the history MSE decreases from $0.001729$ to $0.001092$. The denominator in Eq.~\eqref{eq:history} makes the location of a reconstruction error consequential.
+
+\paragraph{2. What the state determines.}
+For Marc, the largest absolute deviation of $\avgip{A}{X}$ from one is $2.98\times10^{-7}$. At fixed $A$, the largest relative change in $H_N$ upon replacing $N$ by $\widetilde N$ is $7.43\times10^{-7}$. The pointwise gain instead normalizes $B^2+\widetilde N+e$ exactly. Evaluating this gain on $X$ gives budgets as high as $1.500$. Despite this difference, pointwise has the lowest relative innovation error among the four trained gain choices in every observation. Theorem~\ref{thm:margins} concerns recovery of a scalar functional, whereas Eq.~\eqref{eq:error} measures discrepancy of a vector.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.96\linewidth]{figures/budget-variance.pdf}
+\caption{State geometry and variance. (a) All methods use $m+n-1$ independent residual statistics conditional on $B$. Shuffled Marc uses the same formula after permuting coordinates. (b) Fractional reduction in the embedding innovation's mean coordinate sample variance after clipping, at fixed weights and state.}
+\label{fig:budget-variance}
+\end{figure}
+
+\paragraph{Group design.}
+For $k$ groups, we divide row-major coordinates into contiguous segments whose sizes differ by at most one. The random control applies a fixed permutation per matrix, forms identical groups, and restores the original order. Each group uses the reciprocal of its mean scale. For the shuffled matrix control, we reshape the same permuted coordinates to $m\times n$ and use Eq.~\eqref{eq:gain}. The fixed permutations are generated with seeds 8193--8198 in observer order. Counts refer to independent residual statistics given $B$, excluding the storage and execution cost of a permutation. Marc stores $m+n$ statistics in practice because the two sets of margins share the grand mean.
+
+The original axes outperform shuffled axes in all 72 comparisons, reducing relative innovation MSE from $0.3815$ to $0.2222$ at 105M and from $0.3865$ to $0.2446$ at 225M. A row-only reciprocal gives $0.1044$ and $0.1441$ respectively, illustrating that a smaller summary can outperform a more conservative gain on this particular criterion. These are comparisons among specified summaries, with one fixed permutation per matrix. They do not estimate the infimum over continuous encoders in Theorem~\ref{thm:update-limit}.
+
+\paragraph{Variance calibration.}
+Let $\widehat\nu$ denote the coordinatewise sample variance of the clipped input gradients over the 64 frozen batches, using divisor 63. The smallest empirical constant covering all row and column ratios in Eq.~\eqref{eq:cal} is
+\[
+ \widehat c_{\rm marg}=\max\left\{\max_i\frac{(\row\widehat\nu)_i}{R_i},
+ \max_j\frac{(\col\widehat\nu)_j}{C_j}\right\}.
+\]
+On the embedding, this value ranges from $158$ to $1.13\times10^5$. In contrast, $\avgip{A}{\widehat\nu}/H_N$ for Marc ranges from $0.317$ to $2.728$ across all 72 observations. The maximum over margins can therefore yield a loose bound on average variance. Clipping reduces embedding variance by $13.0\%$ to $71.3\%$ (Figure~\ref{fig:budget-variance}b). These empirical ratios use the same batches as the variance estimates. They provide no uniform guarantee for future gradients.
+
+\paragraph{3. Local response and finite perturbations.}
+Figure~\ref{fig:response} checks Eq.~\eqref{eq:bestresponse} on synthetic matrices with a maximum absolute discrepancy of $2.03\times10^{-10}$. To examine directions encountered in training, define $Y=X/\bar X-\one$ and $X_h=\one+hY$. For each squared gain $A$, write $K(X_h)=\sqrt{A(X_h)}$. We compare its unweighted error with that of the constant gain,
+\[
+ Q_h=\frac{\anorm{K(X_h)-X_h^{-1/2}}^2}{\anorm{\one-X_h^{-1/2}}^2},
+ \qquad
+ Q_{0^+}=\frac{(1-s_p)^2\anorm{P_A Y}^2+\anorm{P_I Y}^2}{\anorm{Y}^2}.
+\]
+The expression on the right follows from the first-order response in Theorem~\ref{thm:response} and orthogonality of $P_A$ and $P_I$. Taking $h=\min\{0.01,10^{-3}/\|Y\|_\infty\}$ gives a maximum absolute discrepancy of $2.12\times10^{-4}$ across the three gains and 72 directions. This algebraic test concerns the gain map on positive scales. It neither estimates the ellipsoid spectrum nor takes a supremum over conditional gradient laws.
+
+\begin{table}[!ht]
+\centering
+\caption{Relative innovation MSE by matrix, averaged over 12 checkpoints across the two trajectories. Each unclipped error uses the corresponding unclipped dense target. The last column counts observations in which $A^{(2)}$ gives a smaller clipped innovation error than axes only.}
+\label{tab:layer-response}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Clipped}&\multicolumn{2}{c}{Unclipped}&\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Matrix & Marc & Axes & $A^{(2)}$ & Pointwise & Axes & $A^{(2)}$ & Wins\\
+\midrule
+\insertrows{layer-rows}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At the local perturbation, $A^{(2)}$ has lower $Q_h$ than axes only in all 72 cases. At $h=1$, it does so in 30. On actual gradients, $A^{(2)}$ has lower clipped innovation MSE in 41 cases, but its mean relative MSE is higher ($0.1967$ versus $0.1391$). The embedding contributes disproportionately to the discrepancy (Table~\ref{tab:layer-response}). These comparisons isolate the effect of the gain on the next correction. They do not identify the contribution of an individual layer to final validation loss.

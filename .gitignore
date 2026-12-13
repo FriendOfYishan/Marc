@@ -10,3 +10,12 @@ build/
 *.zip
 *.tar.gz
 .DS_Store
+
+.pytest_cache/
+*.aux
+*.log
+*.blg
+*.out
+*.synctex.gz
+*.downloading
+outputs/

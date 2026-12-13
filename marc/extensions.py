@@ -56,7 +56,7 @@ def startup(grad):
 
 class MarcAxis(torch.optim.Optimizer):
     def __init__(self, groups, lr, host):
-        super().__init__(groups, dict(lr=lr, host=host))
+        super().__init__(groups, dict(lr=lr, host=host, weight_decay=0.))
 
     @torch.no_grad()
     def step(self):
@@ -114,8 +114,8 @@ class MarcAdamMini(torch.optim.Optimizer):
         for group in host.param_groups:
             groups.append(dict(group, block_width=mini_block_width(host, group), innovation=innovation))
         super().__init__(groups, {})
-        self.qkv_views = host.qkv_views
-        self.qkv_rows = host.qkv_rows
+        self.qkv_views = getattr(host, 'qkv_views', [])
+        self.qkv_rows = getattr(host, 'qkv_rows', {})
 
     @torch.no_grad()
     def step(self):

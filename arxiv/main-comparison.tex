@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\caption{Three paired seeds per task, mean $\pm$ sample SD. Left, 225M GPT on 150M tokens under warmup, stable learning rate and decay (WSD). Right, ViT-S/16 on Tiny-ImageNet-200 for 150 epochs. State includes persistent caches, in bytes per parameter.}
+\label{tab:225m-vit}
+\centering
+\scriptsize
+\begin{minipage}[t]{0.50\textwidth}
+\centering
+\textbf{(a) 225M GPT + WSD Schedule (3 Seeds)}\\[3pt]
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & Val PPL$\downarrow$ & State (B/p) & Peak (GiB)\\
+\midrule
+Lion & \textbf{36.92 $\pm$ 0.02} & 4.000 & 6.20\\
+Marc (fused) & 37.09 $\pm$ 0.11 & 4.017 & 6.20\\
+AdamW & 37.91 $\pm$ 0.28 & 8.000 & 7.06\\
+Adafactor & 38.31 $\pm$ 0.29 & 0.006 & 5.34\\
+AdamW 8-bit & 38.40 $\pm$ 0.28 & 2.033 & 5.79\\
+Adam-mini & 41.40 $\pm$ 2.71 & 4.003 & 6.20\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\textbf{(b) ViT-S/16 Tiny-ImageNet-200 (3 Seeds)}\\[3pt]
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & Best Top-1$\uparrow$ & Final Top-5$\uparrow$ & State\\
+\midrule
+Muon & \textbf{61.96 $\pm$ 0.12\%} & \textbf{81.51 $\pm$ 0.14\%} & 4.09\\
+Marc-aligned & 52.83 $\pm$ 0.84\% & 76.72 $\pm$ 0.82\% & 4.05\\
+AdamW & 47.96 $\pm$ 0.85\% & 72.94 $\pm$ 0.76\% & 8.00\\
+Lion & 47.86 $\pm$ 7.21\% & 69.75 $\pm$ 10.63\% & 4.00\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table*}

@@ -1,0 +1,24 @@
+\begin{algorithm}[t]
+\caption{Marc for one matrix block}\label{alg:marc}
+\small
+\begin{algorithmic}[1]
+\REQUIRE $W_0,\eta_t,\lambda$, decays $\beta,\rho$, mix $\alpha$, threshold $\tau$, floor $e$.
+\STATE Set $M_0=0$, $r_0=0$, $c_0=0$.
+\FOR{$t=1,\ldots,T$}
+\STATE Receive $G_t$ and set $E_t=G_t-M_{t-1}$.
+\IF{$t=1$}
+\STATE $U_1=G_1/\sqrt{\max(G_1^2,\av G_1^2)+e}$.
+\ELSE
+\STATE $d_M\gets 1-\beta^{t-1}$,\quad $d_N\gets 1-\rho^{t-1}$
+\STATE $B=M_{t-1}/d_M,\ R=r_{t-1}/d_N,\ C=c_{t-1}/d_N$
+\STATE Set $\omega_t=(1-\beta)/(1-\beta^t)$.
+\STATE Compute $P$ by \eqref{eq:history} and $K$ by \eqref{eq:gain}.
+\STATE $U_t\gets P+\clip_{[-\tau,\tau]}(\omega_t K(G_t-B))$.
+\ENDIF
+\STATE $W_t=(1-\eta_t\lambda)W_{t-1}-\eta_t U_t$.
+\STATE $M_t=\beta M_{t-1}+(1-\beta)G_t$.
+\STATE $r_t=\rho r_{t-1}+(1-\rho)\beta\,\row(E_t^2)$.
+\STATE $c_t=\rho c_{t-1}+(1-\rho)\beta\,\col(E_t^2)$.
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}

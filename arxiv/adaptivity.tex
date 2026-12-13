@@ -1,0 +1,64 @@
+\section{Limits of Preserving Adaptive Corrections}\label{sec:adapt}
+
+A compressed summary may determine the total energy of an innovation step while obscuring how that energy should be allocated across coordinates. We analyze scalar budget identifiability first and vector-level correction error second.
+
+\subsection{Identifiable Weighted Residual Budgets}
+Fix $B$ and the linear summary $s=LN$. For a squared gain $A=A(B,s)$, let $H_N=\avgip{A}{N}$ denote the weighted residual energy. We call $H_N$ \emph{identifiable} if it is invariant over all $N\ge 0$ satisfying $LN=s$.
+
+\begin{theorem}[Identifiable budgets]\label{thm:margins}
+Suppose $LN=s$ admits a strictly positive solution $N>0$. Then $H_N$ is identifiable if and only if $A\in\operatorname{range}(L^\top)$. For row and column means, this holds if and only if $A_{ij}=x_i+y_j$, in which case
+\begin{equation}\label{eq:budget}
+ H_N=\tfrac1m\sum_i x_iR_i+\tfrac1n\sum_j y_j C_j .
+\end{equation}
+\end{theorem}
+
+If $A=L^\top y$, then $H_N=y^\top s/d$ directly; conversely, small perturbations along $\ker L$ preserve both $LN=s$ and positivity, forcing $A\perp\ker L$ (Appendix~\ref{app:margins}). For example, two $2\times 2$ residuals equal to $2$ on the diagonal or off-diagonal share all row and column means equal to $1$, yet a diagonal indicator assigns budget $1$ to one and $0$ to the other, forcing error at least $1/2$ for any margin-based estimator. Additive gains remove this ambiguity.
+
+\paragraph{Variance penalty of unobservable budgets.}
+Fix a strictly positive center $N^0$ determined by $s$ and define the local feasible set $\mathcal N_\xi=\{N^0+v:Lv=0,\ |v|\le\xi N^0\}$ ($0<\xi\le 1$). The minimax absolute budget estimation error over $\mathcal N_\xi$ is
+\begin{align}
+ E_\xi(A)&=\inf_z\sup_{N\in\mathcal N_\xi}|z-\avgip{A}{N}|\nonumber\\
+ &=\xi\min_y\avgip{N^0}{|A-L^\top y|}.
+ \label{eq:dual}
+\end{align}
+The same quantity governs pre-clipping variance: if conditional gradient variances satisfy $\nu_i\le c_v N_i$ for some $N\in\mathcal N_\xi$ with $h=\avgip{A}{N^0}$, the worst-case average coordinate variance of the innovation is exactly
+\begin{equation}\label{eq:var-price}
+ \omega_t^2 c_v\big[h+E_\xi(A)\big].
+\end{equation}
+Thus identifiable nonnegative gains minimize worst-case variance at any fixed $h>0$ (Appendix~\ref{app:recovery}). However, identifiability alone does not ensure adaptivity: a constant gain $A\propto\one$ is identifiable whenever the global mean is observed, yet ignores coordinatewise scale differences.
+
+\subsection{Exact Worst-Case Clipped Correction Error}
+Comparing $Z_A$ with the dense-scale innovation $Z_*=Z_{1/X}$ on the same history and gradient isolates the gain via the \emph{adaptive update error}
+\begin{equation}\label{eq:error}
+ \mathcal E(A,X)=\E\anorm{Z_A-Z_*}^2,
+\end{equation}
+while the error of $P$ enters separately in the full step (Appendix~\ref{app:transfer}). Set $D=G_t-B$ and $\omega=\omega_t$. For fixed $X$, let $\mathcal P(X)$ contain all conditional laws satisfying $\E D_i^2\le c X_i$ coordinatewise ($c>0$), bounding both variance and squared prediction bias.
+
+\begin{theorem}[Exact clipped error]\label{thm:clip-error}
+Let $Y=AX$ and $b(y)=\min\{\omega^2c,\tau^2/\max(1,y)\}$. Then
+\begin{equation}\label{eq:direct-risk}
+ \sup_{\mathbb P\in\mathcal P(X)}\mathcal E(A,X)=
+ \av\!\left[(\sqrt Y-1)^2 b(Y)\right].
+\end{equation}
+\end{theorem}
+
+The discrepancy grows linearly in $|D_i|$ until the larger gain clips, and a two-point symmetric input attains the supremum (Appendix~\ref{app:updates}). Restricting $\mathcal P(X)$ to gradients satisfying a global norm constraint retains the upper bound but can exclude the extremizer.
+
+\subsection{Minimax Error for a Fixed State Dimension}
+Consider scales in a local ellipsoid around $t_0>\max_i(B_i^2+e)$,
+\begin{equation}\label{eq:ellipsoid}
+ X=t_0\one+\delta\Sigma^{1/2}v,\qquad \anorm v\le1,
+\end{equation}
+where $\Sigma\succeq 0$ has eigenvalues $\gamma_1\ge\cdots\ge\gamma_d\ge 0$ and $\delta>0$ keeps all residuals positive. We allow any continuous encoder $E:\mathcal X_\delta\to\R^r$ and any measurable decoder $H$ mapping $(E(X),D)$ to a prediction of $Z_*$.
+
+\begin{theorem}[State dimension versus update error]\label{thm:update-limit}
+Let $\risk_r$ be the minimax worst-case expected squared prediction error over all such encoders and decoders, scales in~\eqref{eq:ellipsoid}, and distributions in $\mathcal P(X)$. For $0\le r<d$ and $\tau>\omega\sqrt c$, as $\delta\downarrow 0$ with all other parameters fixed,
+\begin{equation}\label{eq:state-limit}
+ \risk_r=\frac{\omega^2c\,\delta^2}{4t_0^2}\gamma_{r+1}
+       +O(\delta^3).
+\end{equation}
+Projecting $X-t_0\one$ onto the leading $r$ eigenvectors of $\Sigma$ attains this leading term.
+\end{theorem}
+
+\paragraph{Role of the first omitted direction.}
+Inside a leading $(r+1)$-dimensional eigenspace, the Borsuk--Ulam theorem forces any continuous $r$-dimensional encoder to collide on antipodal perturbations. Presenting both with the same innovation input $D$ forces error on at least one. Conversely, storing the leading $r$ directions bounds the squared norm of the omitted scale component by $\delta^2\gamma_{r+1}$ (finite-radius bounds in Appendix~\ref{app:state-proof}). While an arbitrary dense eigenbasis is costly to maintain, we next show that structured group and axis averages suffice under natural matrix scale models.

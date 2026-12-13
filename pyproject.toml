@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "marc-optim"
-version = "0.1.0"
-description = "Marc: Compressing Residuals While Preserving Weighted Residual Energy"
+version = "0.2.0"
+description = "Marc: Preserving Adaptive Updates with Limited Optimizer State"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -20,6 +20,12 @@ dependencies = [
 
 [project.optional-dependencies]
 triton = ["triton>=3.0"]
+experiments = ["numpy>=1.26", "matplotlib>=3.8"]
+test = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/FriendOfYishan/Marc"
+Paper = "https://github.com/FriendOfYishan/Marc/blob/main/arxiv/Marc-arxiv.pdf"
 
 [tool.setuptools.packages.find]
 include = ["marc*"]

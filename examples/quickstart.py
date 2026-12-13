@@ -1,38 +1,26 @@
-"""Minimal quickstart: drop-in replacement of AdamW with Marc."""
-
+"""After pip install -e . run python examples/quickstart.py from any device."""
 import torch
-import torch.nn as nn
+from torch import nn
 
-from marc import Marc, MarcReference
+from marc import Marc
 
 
 def main():
+    torch.manual_seed(0)
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = nn.Sequential(
-        nn.Linear(1024, 2048, bias=False),
-        nn.GELU(),
-        nn.Linear(2048, 1024, bias=False),
-    ).to(device)
-
-    # Single-pass fused Triton kernel on CUDA; pure-PyTorch reference on CPU/fallback
-    opt_cls = Marc if device == "cuda" else MarcReference
-    optimizer = opt_cls(
-        model.parameters(),
-        lr=3e-4,
-        beta=0.9,
-        rho=0.999,
-        alpha=0.5,
-        tau=2.0,
-        weight_decay=0.01,
-    )
-
-    for step in range(5):
-        x = torch.randn(16, 1024, device=device)
-        loss = model(x).pow(2).mean()
-        optimizer.zero_grad(set_to_none=True)
+    x = torch.randn(64, 16, device=device)
+    y = x @ torch.randn(16, 4, device=device)
+    model = nn.Linear(16, 4).to(device)
+    opt = Marc(model.parameters(), lr=0.03, weight_decay=0.01)
+    for step in range(51):
+        opt.zero_grad(set_to_none=True)
+        loss = (model(x) - y).square().mean()
         loss.backward()
-        optimizer.step()
-        print(f"step={step + 1} loss={loss.item():.4f}")
+        opt.step()
+        if step % 10 == 0:
+            print(f"{device}  step {step:2d}  MSE {loss.item():.5f}")
+    print(f"Recurrent state: {opt.state_bytes(include_cache=False)} bytes")
+    print(f"Persistent state including caches: {opt.state_bytes()} bytes")
 
 
 if __name__ == "__main__":

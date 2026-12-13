@@ -1,0 +1,89 @@
+\section{Recovery error and correction error}\label{app:recovery}
+
+\subsection{A sharp scalar recovery formula}
+For general $L$, the proof of Theorem~\ref{thm:margins} applies whenever the fiber contains a strictly positive point. In the absence of such a point restrict both $A$ and $L$ to the union of the supports of the feasible residuals. Averaging one feasible witness per active coordinate gives a point positive on this restricted support. Retain the original divisor $d$ in all averages.
+
+For Eq.~\eqref{eq:dual}, the alternatives are symmetric around $N^0$. Hence the best estimate is $h=\avgip{A}{N^0}$ and its error is the half-width of the interval of possible budgets. Introducing a multiplier $y$ for $Lv=0$ gives
+\[
+ E_\xi(A)
+ =\max_{Lv=0,\ |v|\le\xi N^0}\frac{A^\top v}{d}
+ =\min_y\max_{|v|\le\xi N^0}\frac{(A-L^\top y)^\top v}{d}
+ =\xi\min_y\avgip{N^0}{|A-L^\top y|}.
+\]
+The middle equality follows from strong duality for a feasible bounded linear program. For the variance comparison, the average coordinate variance before clipping is $\omega_t^2\avgip{A}{\nu}$. For each allowed residual choose $G_t=B+\zeta\sqrt{c_v N}$ with independent symmetric signs $\zeta$. This reaches the coordinate bounds simultaneously. Maximizing over $N$ gives Eq.~\eqref{eq:var-price}. A gain outside the row space pays a strictly positive penalty since $N^0>0$ and the row space is closed. The symmetry is important. On a larger nonsymmetric fiber the same expression gives a lower bound on the excess above the center budget.
+
+\subsection{Proof of Theorem~\ref{thm:clip-error}}\label{app:updates}
+Fix the history and choose $A$ before observing $D$. In one coordinate put $p_1=\omega\sqrt{A_i}$ and $p_2=\omega/\sqrt{X_i}$. For a scalar input $z$, the squared difference of the two clipped outputs is at most
+\[
+ (p_1-p_2)^2\min\{z^2,\tau^2/\max(p_1,p_2)^2\}.
+\]
+Up to the first clipping threshold the bound is exact. Beyond it the absolute difference decreases to zero or, if one gain is zero, stays constant. Taking expectations and using $\E D_i^2\le cX_i$ proves the upper bound. Take the two signs of $\min\{\sqrt{cX_i},\tau/\max(p_1,p_2)\}$ with equal probabilities in each coordinate. This distribution attains all the scalar bounds and proves the formula. This argument optimizes the discrepancy between two coupled outputs, a different quantity from the variance of either one.
+
+\subsection{Proof of Theorem~\ref{thm:update-limit}}\label{app:state-proof}
+Let $\mathcal X_\delta$ be the scales in Eq.~\eqref{eq:ellipsoid}. In full, the criterion is
+\[
+ \risk_r=\inf_{E,H}\sup_{X\in\mathcal X_\delta}
+ \sup_{\mathbb P\in\mathcal P(X)}
+ \E_{\mathbb P}\anorm{H(E(X),D)-\clip_{[-\tau,\tau]}(\omega D/\sqrt X)}^2 .
+\]
+Here $E:\mathcal X_\delta\to\R^r$ is continuous and deterministic, $H$ is measurable and $B,t_0,\Sigma$ are fixed across this comparison. No other information about $X$ is available. This is a one-step information model. In particular the family with $B=0$ is reachable after two unrestricted input gradients. Take $G_1=\sqrt{N/\beta}$ and $G_2=-\beta G_1$ for $0<\beta,\rho<1$. Then $M_2=0$ and $S_2/(1-\rho^2)=N$.
+
+\paragraph{Lower bound.}
+Put $b=\sqrt{d\gamma_1}$ and choose $\delta$ small enough that $t_0-\delta b>\max_i(B_i^2+e)$. On the sphere $\anorm v=1$ in a leading $(r+1)$-dimensional eigenspace apply the Borsuk--Ulam theorem \citep{matousek2003} to $v\mapsto E(t_0\one+\delta\Sigma^{1/2}v)$. Some antipodes have the same code. The corresponding $X^\pm=t_0\one\pm\delta z$ have $z=\Sigma^{1/2}v$, $\anorm z^2\ge\gamma_{r+1}$ and $\|z\|_\infty\le b$. In both cases give the decoder the same random signs times $\sqrt{c(t_0-\delta b)}$. This common input law is admissible in both worlds and neither dense output clips. The average of the two squared errors is at least one quarter of the squared distance between the targets. The minimum absolute derivative of $x^{-1/2}$ over this scale interval gives
+\[
+ \risk_r\ \ge\ \frac{\omega^2c(t_0-\delta b)\delta^2}{4(t_0+\delta b)^3}\gamma_{r+1}.
+\]
+The use of a common fresh input matters because the decoder could otherwise infer part of the scale from the observation.
+
+\paragraph{Upper bound.}
+Let $\Pi_r$ project onto a leading $r$-dimensional eigenspace. Store the $r$ coefficients of $X-t_0\one$ in this basis. Decode with $\widehat X=t_0\one+\delta\Pi_r z$ and return $Z_{1/\widehat X}$. Both $X$ and $\widehat X$ lie in $[t_0-\delta b,t_0+\delta b]^d$. Clipping is nonexpansive. Using the maximum absolute derivative of $x^{-1/2}$, the input moment constraint and $\anorm{(I-\Pi_r)z}^2\le\gamma_{r+1}$ gives
+\[
+ \risk_r\ \le\ \frac{\omega^2c(t_0+\delta b)\delta^2}{4(t_0-\delta b)^3}\gamma_{r+1}.
+\]
+The two estimates have the same second-order term for fixed dimension. If $\gamma_{r+1}=0$ the reconstruction is exact. This is a continuous state dimension bound, independent of finite-precision storage conventions.
+
+\section{Designing normalized gains}\label{app:general}
+\subsection{Beyond partitions}
+Let $F=TL$ be a collection of nonnegative averages computable from the stored measurements, with $F\one=\one$ and every coordinate covered. Let $\pi$ give positive weights summing to one to these averages and put $y=FX=F(B^2)+T(LN)+e\one$. For $p>0$ define
+\[
+ A_{F,p}=\frac{d\,F^\top(\pi\odot y^{-p})}{\pi^\top y^{1-p}} .
+\]
+This vector is positive, belongs to the row space of $L$ and has $\avgip{A_{F,p}}{X}=1$ by direct substitution. Convex combinations of such vectors retain these three properties. For one partition assign each averaging row the weight $|g|/d$ of its group. Then $A_{F,p}$ is Eq.~\eqref{eq:partition}. Including a separate constant component requires the global mean. For example, a block implementation stores one residual mean per block, reconstructs the same residual value at every coordinate of the block, and can still keep $B_i^2$ at full resolution. Arbitrary signed linear measurements need not directly supply positive averages. The recovery formula remains valid for them, while this construction requires the stated conditions on $F$.
+
+\subsection{Proof of Theorem~\ref{thm:response}}\label{app:family-proof}
+Let $P_{\mathcal G}$ project to vectors constant in each group. For $X=t_0\one+\delta z$, the group means lifted back to coordinates are $t_0\one+\delta P_{\mathcal G}z$. The denominator in Eq.~\eqref{eq:partition} is $t_0^{1-p}+(1-p)t_0^{-p}\delta\bar z+O(\delta^2)$. Thus
+\[
+ T_{\mathcal G,p}(X)=t_0^{-1}\one-\delta t_0^{-2}
+ \left[P_0+p(P_{\mathcal G}-P_0)\right]z+O(\delta^2).
+\]
+Consequently Eq.~\eqref{eq:family} has the expansion $A=t_0^{-1}\one-\delta t_0^{-2}Tz+O(\delta^2)$, where
+\[
+ T=P_0+(1-\alpha)p\sum_\ell w_\ell(P_{\mathcal G_\ell}-P_0).
+\]
+The strict clipping margin makes the first branch of the minimum in Eq.~\eqref{eq:direct-risk} active for sufficiently small $\delta$. Expanding $\sqrt{AX}$, the worst error at a fixed $z$ becomes
+\[
+ \frac{\omega^2c\delta^2}{4t_0^2}\anorm{(I-T)z}^2+O(\delta^3).
+\]
+The remainder is uniform on the compact set of perturbations. In general the worst coefficient over $v$ is $\|(I-T)\Sigma^{1/2}\|_{\rm op}^2$. This gives a design criterion for the weights and exponent given a collection of partitions.
+
+For equally weighted row and column partitions the centered projections are orthogonal and sum to $P_A$. Hence $T=P_0+s_p P_A$. In Eq.~\eqref{eq:axes}, $\anorm{(I-T)\Sigma^{1/2}v}^2=(1-s_p)^2\gamma_A\anorm{P_Av}^2+\gamma_I\anorm{P_Iv}^2$. Allocate all the squared radius to the larger coefficient. This proves Eq.~\eqref{eq:bestresponse}. The minimizers in this family form the interval $|1-s_p|\le\sqrt{\gamma_I/\gamma_A}$. The default is one possible minimizer, with a fixed floor and no inverse-mean reduction. For $k$ tensor axes with mutually orthogonal centered main effects, choosing $w_\ell=1/k$, $\alpha=0$ and $p=k$ likewise matches the first-order dense response on their sum. Its independent summary dimension is $1+\sum_{\ell=1}^k(n_\ell-1)$ for axis lengths $n_\ell$.
+
+\paragraph{Independent numerical check.}
+For Figure~\ref{fig:response} take $(\gamma_0,\gamma_A)=(2,1)$, $\gamma_I\in\{0.1,0.25,0.5,0.5625,0.8,1\}$, $t_0=c=\omega=1$ and $\tau=2$. Evaluate the clipped response at $X=\one+\Sigma^{1/2}v$ and $D=\sqrt X$, which attains the local error bound. Compute the Jacobian of the response difference at $v=0$ by central differences of step $10^{-5}$ along all 20 basis directions. Four times its largest squared singular value gives the plotted coefficient, without selecting an extremal direction in advance. Across four rules including the global reciprocal and six ratios, the maximum absolute discrepancy from the analytic coefficients was below $3\times10^{-10}$. This checks the expansion for specific gains. The lower bound for arbitrary continuous encoders follows from Appendix~\ref{app:state-proof}.
+
+\paragraph{Failure away from a common scale.}
+Take a $6\times2$ scale with five constant rows of value one and a final row of value $0.01$. With $\omega=c=1$ and $\tau=2$, Eq.~\eqref{eq:direct-risk} gives $0.04446$ for default Marc, $0.01583$ for $p=1,\alpha=0$, and $0.11586$ for $p=2,\alpha=0$. The inverse square allocates too much energy to the small row. The same unit budget permits all three outcomes.
+
+\subsection{From the correction to an objective change}\label{app:transfer}
+The log gap of a unit-budget gain controls the discrepancy. With $Y=AX$ and $\bar Y=1$ we have
+\[
+ \mathcal E(A,X)\le\omega^2 c\,\av(\sqrt Y-1)^2
+ \le\omega^2 c\,\av(Y-1-\log Y)=-\omega^2 c\,\av\log Y .
+\]
+The second inequality follows from $\log u\le u-1$ at $u=\sqrt Y$. For the full step put $U_*=B/\sqrt X+Z_*$, $H=P-B/\sqrt X$ and $J=Z_A-Z_*$. The realized error is $\anorm H^2+\anorm J^2+2\avgip{H}{J}$. For $Q=\E\|U_t-U_*\|_2^2$, the triangle inequality in mean square gives $\sqrt Q\le\|H\|_2+\sqrt{d\mathcal E(A,X)}$. At a common starting point $w$ and step size $\eta>0$, smoothness at the dense endpoint and Cauchy--Schwarz give
+\[
+ \E[f(w-\eta U_t)-f(w-\eta U_*)]
+ \le\eta\sqrt{Q\,\E\|\nabla f(w-\eta U_*)\|_2^2}
+ +\tfrac12 L_f\eta^2Q
+\]
+for an $L_f$-smooth objective $f$. A dense step need not be a descent step. This comparison explains why neither a better reconstruction alone nor a smaller correction error guarantees better training performance.

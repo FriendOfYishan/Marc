@@ -1,0 +1,112 @@
+\subsection{Paired training with the same implementation}\label{app:matched}
+\paragraph{225M GPT with WSD.}
+We use the PyTorch reference for all nine runs, varying only the named rule within each seed. Each run takes $18{,}310$ steps of $8{,}192$ tokens with zero weight decay, $4.006$ bytes of state per parameter and a peak learning rate of $3\times10^{-4}$. Validation uses $3{,}764{,}560$ targets. We compute each difference against Marc-ref at the same seed. Table~\ref{tab:paired}a reports the mean and sample SD of these three differences. The 77 matched evaluations per run in Figure~\ref{fig:paired}a are correlated measurements of the same trajectory.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Final 225M validation NLL and within-seed differences. The fused row gives context for Table~\ref{tab:225m-vit}. It is excluded from the component contrasts.}
+\label{tab:wsd-seeds}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrcrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Validation NLL}&&\multicolumn{3}{c}{$\Delta$ relative to Marc-ref}\\
+\cmidrule{2-4}\cmidrule{6-8}
+Rule & Seed 22 & Seed 33 & Seed 44 && Seed 22 & Seed 33 & Seed 44\\
+\midrule
+Marc-ref & 3.61335 & 3.60920 & 3.60668 && 0 & 0 & 0\\
+Total scale & 3.62280 & 3.61840 & 3.61851 && $+.00945$ & $+.00920$ & $+.01183$\\
+Pointwise & 3.63407 & 3.62553 & 3.63601 && $+.02072$ & $+.01633$ & $+.02933$\\
+\midrule
+Marc (fused) & 3.61654 & 3.61287 & 3.61092 && -- & -- & --\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The total-scale control uses $\max\{B^2,\recon(B^2+N)\}$ in place of $B^2+\widetilde N$ in Eq.~\eqref{eq:history}, before adding $e$. The maximum keeps the historical direction bounded. The floor is active on $0.292\%$, $0.323\%$ and $0.353\%$ of matrix entries at the last step. The pointwise control uses the reconstructed scale for the gain as well as the history. It also removes global mixing on vectors. Its performance therefore measures a concrete change of gain, including the vector rule. It does not isolate the effect of budget identifiability. The three differences per control are descriptive.
+
+\paragraph{105M GPT with cosine decay.}
+We compare three rules at each of two peak rates using seeds 7, 22 and 33, for 18 runs. Each run uses $6{,}102$ updates of $8{,}192$ targets, 3\% warmup, cosine decay to 10\% of peak, zero weight decay, $\tau=2$, and $4.008$ bytes of state per parameter. Development NLL is computed on the same $262{,}144$ held-out targets. This split is distinct from the long-run validation set. For each seed we pair the initialization, batch order and evaluation points across all methods. All runs reach the endpoint.
+
+\begin{table}[!ht]
+\centering\small
+\caption{105M GPT after 50M tokens. Each $\Delta$ is relative to the Marc reference with the same seed and peak rate. Clip gives the fraction of innovation entries exceeding the threshold on the final update in units of $10^{-5}$.}
+\label{tab:gain-details}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}rlrrrrrr@{}}
+\toprule
+&&\multicolumn{3}{c}{$1\times$ peak rate ($3\times10^{-4}$)}&\multicolumn{3}{c}{$4\times$ peak rate ($1.2\times10^{-3}$)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Seed & Rule & NLL & $\Delta$ & Clip & NLL & $\Delta$ & Clip\\
+\midrule
+\insertrows{gain-rows}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Paired endpoint differences in 105M development NLL. Each entry gives the mean and sample standard deviation of three seed-level differences. Positive values favor the second rule.}
+\label{tab:gain-contrasts}
+\begin{tabular*}{.78\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Contrast & $1\times$ peak rate & $4\times$ peak rate\\
+\midrule
+\insertrows{contrast-rows}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On matrices, the three rules use Eq.~\eqref{eq:gain} with $\alpha=1/2$ or $0$, or Eq.~\eqref{eq:square}. On vectors, both $\alpha=0$ rules use the dense reciprocal. The contrast between them isolates the matrix exponent. The contrast with Marc changes global mixing on both matrices and vectors. At the base rate, Marc gives the lowest seed-averaged NLL at all ten checkpoints and beats axes only at 26 of 30 seed--checkpoint pairs. At the higher rate, axes only has the lowest endpoint for every seed. The $A^{(2)}$ contrast with Marc changes sign on seed 33. Repeated evaluations along a training run are correlated.
+
+\subsection{Training horizon and schedule at 105M}\label{app:schedules}
+We compare Marc and pointwise on 105M GPT at 300M tokens. The two schedules share a peak rate of $3\times10^{-4}$, zero weight decay, a 3\% warmup, and the same 36,621 updates of 8,192 targets. Cosine decay reaches 10\% of peak at the end. WSD holds the peak rate through 80\% of training and then decreases it linearly to 10\%. We match seeds 22 and 33, initialization, and token order across schedules. Every endpoint is computed on $3{,}764{,}560$ validation targets.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.94\linewidth]{figures/schedule-105.pdf}
+\caption{Pointwise minus Marc validation NLL at 105M for two matched seeds. Lines and bands show the paired mean and one sample standard deviation. The right panel expands the late training interval. A positive value favors Marc.}
+\label{fig:schedules}
+\end{figure}
+
+\begin{table}[!ht]
+\centering\small
+\caption{105M validation NLL at 300M tokens under two schedules. $\Delta$ denotes pointwise minus Marc. The last column summarizes the two within-seed differences.}
+\label{tab:schedules}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Seed 22}&\multicolumn{3}{c}{Seed 33}&\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Schedule & Marc & Pointwise & $\Delta$ & Marc & Pointwise & $\Delta$ & Mean $\pm$ SD\\
+\midrule
+\insertrows{schedule-rows}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At 10M tokens, pointwise trails Marc by $0.0880$ NLL with cosine decay and $0.0872$ with WSD. At 150M tokens, the differences are $-0.0088$ and $-0.0097$. The endpoint ranking is the same under both schedules (Table~\ref{tab:schedules}). The mean paired difference in the final gaps, WSD minus cosine, is $+0.00061$. With two seeds these results are descriptive. The 225M WSD study differs in model dimensions and training horizon, so the contrast across models does not isolate a scale effect.
+
+\paragraph{Independence from the observer runs.}
+We use the uninstrumented Marc runs for every training contrast. The separate seed-22 diagnostic trajectories in Appendix~\ref{app:fixed} have the same initial evaluation losses as their corresponding training runs. Their endpoint differences from those runs are $-0.00032$ at 105M and $-0.00133$ at 225M. We make no assumption of bitwise trajectory reproducibility.
+
+\subsection{Learning-rate search and transfer}\label{app:rates}
+We distinguish tuning a baseline from testing one change under a shared training recipe. For each optimizer in Table~\ref{tab:rates}, we screen three peak rates on 105M GPT at $2{,}442$ updates and continue the best two to $12{,}207$ updates. The lower validation NLL at this second checkpoint determines the winner. The screen uses seed 7 and zero weight decay. Each method receives $26{,}856$ updates in total, counting the first stage of each continued run once. The 225M WSD comparison uses the selected rates without a new search. Thus a method may have a better rate at 225M. In particular, Lion selects the smallest tested rate.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Calibration for the six 225M methods. Peak rates are in units of $10^{-4}$. The middle columns report validation NLL at approximately 100M tokens on 105M GPT. A dash marks elimination at 20M tokens.}
+\label{tab:rates}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Method & Low, middle, high & Low & Middle & High & 225M rate\\
+\midrule
+Marc (fused) & $1,3,9$ & -- & \textbf{4.0118} & 6.0800 & $3$\\
+AdamW & $1,3,9$ & -- & \textbf{3.9965} & 4.1426 & $3$\\
+8-bit AdamW & $1,3,9$ & -- & \textbf{3.9971} & 4.1011 & $3$\\
+Adam-mini & $1,3,9$ & -- & \textbf{4.0498} & 4.2010 & $3$\\
+Lion & $1/3,1,3$ & \textbf{3.9861} & 3.9883 & -- & $1/3$\\
+Adafactor & $100/3,100,300$ & -- & \textbf{4.0720} & 4.0764 & $100$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The 105M gain comparison uses seeds 7, 22 and 33 on training and validation segments disjoint from the screen. Its base rate matches the winner for fused Marc and AdamW. We did not tune the alternatives individually. The $2\times$ Marc-ref run appears only in the separate clipping study (Table~\ref{tab:app-stress}).
+
+For Pythia-1B, all five methods start with three learning-rate and weight-decay pairs. The best two by validation NLL at 488 updates continue to 1,464 updates. For AdamW, 8-bit AdamW, Adam-mini and Marc the candidates are $(10^{-5},.02)$, $(2\times10^{-5},.01)$ and $(4\times10^{-5},.005)$. For Lion they are $(2.5\times10^{-6},.06)$, $(5\times10^{-6},.03)$ and $(10^{-5},.015)$. Each method selects the smallest tested rate. The 550M comparison uses a separate fixed recipe. We make no claim of equal tuning budgets there.

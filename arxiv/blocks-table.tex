@@ -1,0 +1,15 @@
+\begin{table}[!t]
+\centering
+\caption{Block summaries at 105M and 50M tokens. Validation perplexity at $4.004$ B/parameter, seed 7.}
+\label{tab:blocks}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Rule & $1\times$ & $2\times$ & $4\times$\\
+\midrule
+Adam-mini & 95.95 & 142.49 & 524.48\\
+Block residual alone & 107.05 & -- & 511.54\\
+Marc--Adam-mini & \textbf{85.41} & \textbf{100.00} & \textbf{161.75}\\
+\bottomrule
+\end{tabular*}
+\end{table}

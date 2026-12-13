@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\caption{550M GPT at 1B tokens, one seed per method. State is in bytes per parameter. The final column averages the eight zero-shot accuracies (\%).}
+\label{tab:550m-downstream}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr@{}}
+\toprule
+Method & State & Val PPL$\downarrow$ & Test PPL$\downarrow$ & SciQ & BoolQ & PIQA & WinoG. & OBQA & HellaS. & ARC-C & CSQA & \textbf{Avg-8}$\uparrow$\\
+\midrule
+\textbf{Marc (Ours)} & 4.01 & 21.06 & 20.42 & \textbf{64.10} & \textbf{62.14} & \textbf{61.92} & 52.17 & \textbf{31.80} & 30.79 & 24.40 & 19.66 & \textbf{43.37}\\
+AdamW & 8.00 & 20.74 & 20.11 & 63.90 & 61.35 & 60.99 & \textbf{52.57} & 30.60 & 31.45 & 25.43 & \textbf{19.82} & 43.26\\
+Muon & 4.16 & \textbf{19.36} & \textbf{18.78} & 61.90 & 56.02 & 61.37 & 51.70 & 30.60 & \textbf{31.87} & \textbf{26.19} & 19.41 & 42.38\\
+Lion & 4.00 & 67.72 & 66.50 & 42.90 & 59.33 & 52.83 & 50.04 & 24.20 & 26.48 & 22.87 & 19.66 & 37.29\\
+Adam-mini & 4.00 & 460.61 & 466.34 & 24.10 & 37.80 & 50.76 & 49.17 & 24.00 & 25.85 & 23.72 & 19.33 & 31.84\\
+\bottomrule
+\end{tabular*}
+\end{table*}

@@ -1,0 +1,37 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/paired-nll.pdf}
+\caption{Validation NLL of each variant minus Marc at the same step. Positive differences favor Marc. Lines show means and shading shows one sample standard deviation of the three within-seed differences. The red line marks parity. The 105M panels use different vertical scales.}
+\label{fig:paired}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Paired validation NLL at fixed state size. Each column reports three seeds. Left, differences from the PyTorch Marc reference, computed within seed before averaging. Right, mean NLL at two shared peak rates and the local response from Theorem~\ref{thm:response}.}
+\label{tab:paired}
+\centering\small
+\begin{minipage}[t]{.505\textwidth}
+\centering\textbf{(a) 225M GPT, 150M tokens, WSD}\\[3pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Rule & NLL $\pm$ SD & $\Delta$ vs.\ Marc $\pm$ SD\\
+\midrule
+Marc & $\mathbf{3.60974}\pm.00337$ & $0$\\
+Total scale & $3.61990\pm.00251$ & $+.01016\pm.00145$\\
+Pointwise & $3.63187\pm.00557$ & $+.02212\pm.00661$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{.455\textwidth}
+\centering\textbf{(b) 105M GPT, 50M tokens, cosine}\\[3pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrr@{}}
+\toprule
+Rule & $s_p$ & $1\times$ & $4\times$\\
+\midrule
+Marc & $1/4$ & \textbf{4.41241} & 5.07038\\
+Axes only & $1/2$ & 4.42037 & \textbf{4.95039}\\
+$A^{(2)}$ & $1$ & 4.44540 & 5.02194\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{table*}

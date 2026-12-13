@@ -6,6 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{iftex}
 \ifXeTeX\usepackage{fontspec}\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]\fi
+\theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
@@ -25,13 +26,21 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\recon}{\mathcal C}
 \newcommand{\hist}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\avgip}[2]{\langle #1,#2\rangle_{\rm av}}
+\newcommand{\anorm}[1]{\lVert #1\rVert_{\rm av}}
+\newcommand{\risk}{\mathcal R}
 \newcommand{\EE}{\mathcal E}
 \newcommand{\diag}{\operatorname{diag}}
-\icmltitlerunning{Marc: Compressing Residuals While Preserving Weighted Residual Energy}
+\icmltitlerunning{Marc: Preserving Adaptive Updates with Limited Optimizer State}
 
 
 
 \makeatletter\g@addto@macro\UrlBreaks{\do\a\do\b\do\c\do\d\do\e\do\f\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9}\makeatother
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.05}
+\setcounter{dbltopnumber}{3}
 
-
-
+\makeatletter
+\newcommand{\insertrows}[1]{\@@input #1.tex }
+\makeatother
